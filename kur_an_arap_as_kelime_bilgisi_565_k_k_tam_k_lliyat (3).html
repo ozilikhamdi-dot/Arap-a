@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kur'an Arapçası – Kelime Bilgisi (565 Kök Tam Külliyat)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            arabic: ['"Scheherazade New"', '"Amiri Quran"', '"Traditional Arabic"', '"Arabic Typesetting"', 'serif'],
+            quran: ['"Amiri Quran"', '"Scheherazade New"', '"Traditional Arabic"', 'serif'],
+          },
+          colors: {
+            parchment: '#FAF8F5',
+            emeraldDeep: '#064E3B',
+            goldAntique: '#B45309',
+            inkDark: '#1E293B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .font-arabic-root {
+      font-family: 'Scheherazade New', 'Amiri Quran', 'Traditional Arabic', 'Arabic Typesetting', serif;
+      line-height: 2.05;
+    }
+    .font-quran-verse {
+      font-family: 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif;
+      line-height: 2.4;
+      word-spacing: 2px;
+    }
+    .verse-highlight {
+      color: #064E3B;
+      background-color: #FEF3C7;
+      border-bottom: 2px solid #D97706;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .recall-blur {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background-color: #E2E8F0;
+      border-radius: 6px;
+      transition: filter 0.2s ease, background-color 0.2s ease;
+    }
+    .recall-blur.revealed {
+      filter: none;
+      user-select: text;
+      background-color: transparent;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 12mm 14mm 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #064E3B;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      #cardsGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .root-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        padding: 8px 10px !important;
+        border-radius: 6px !important;
+      }
+      .recall-blur {
+        filter: none !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-emerald-950">
+
+  <!-- Print-Only Header -->
+  <div class="hidden print-header">
+    <div>
+      <div id="printTitleMain" class="font-bold text-sm text-emerald-950">Kur'an Arapçası – Kelime Bilgisi (565 Kök Tam Külliyat)</div>
+      <div id="printSubtitleMain" class="text-[10px] text-slate-600">Ahmet Güneş Sistematiği • Frekans Temelli Kök Sözlüğü</div>
+    </div>
+    <div class="text-right">
+      <div class="font-arabic-root text-lg font-bold text-emerald-900" dir="rtl" lang="ar">مُعْجَمُ أَلْفَاظِ الْقُرْآنِ الْكَرِيمِ</div>
+      <div id="printMetaInfo" class="text-[10px] font-semibold text-slate-600">565 Kök</div>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Stats Bar -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#064E3B] text-amber-100 flex items-center justify-center border border-emerald-700 shadow-xs shrink-0">
+            <span class="font-arabic-root text-2xl font-bold leading-none" dir="rtl" lang="ar">قُرْآن</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#1E293B]">
+                Kur'an Arapçası – Kelime Bilgisi
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-[#B45309] border border-amber-200">
+                565 Kök Tam Külliyat
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Ahmet Güneş Sistematiği • 1. Bölüm (118) • 2. Bölüm (164) • 3. Bölüm (283)
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Counters & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Counters Box -->
+          <div class="flex items-center gap-2.5 bg-white border border-stone-200 rounded-xl px-3 py-1.5 text-xs shadow-2xs">
+            <div>
+              <span class="text-slate-500">Filtreli:</span>
+              <strong id="statFiltered" class="text-slate-800 font-bold">565</strong>
+            </div>
+            <span class="text-stone-300">|</span>
+            <div>
+              <span class="text-slate-500">Tekrar:</span>
+              <strong id="statReview" class="text-rose-700 font-extrabold">0</strong>
+            </div>
+            <span class="text-stone-300">|</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-500">Öğrenilen:</span>
+              <strong id="statLearned" class="text-[#064E3B] font-bold">0 / 565</strong>
+              <div class="w-14 h-1.5 bg-stone-100 rounded-full overflow-hidden hidden sm:block">
+                <div id="learnedBar" class="h-full bg-[#064E3B] transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ezber Modu -->
+          <button id="recallToggleBtn" onclick="toggleRecallMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition">
+            <span>Ezber Modu: Kapalı</span>
+          </button>
+
+          <!-- Kök Testi -->
+          <button onclick="openQuizModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#B45309] text-white hover:bg-amber-800 transition shadow-2xs">
+            <span>Kök Testi</span>
+          </button>
+
+          <!-- Sadece Tekrar Listesi PDF Çıktısı Al -->
+          <button onclick="printReviewSheetPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-700 text-white hover:bg-rose-800 transition shadow-2xs">
+            <span>Tekrar Listesi Çıktısı Al (<span id="btnReviewCount">0</span>)</span>
+          </button>
+
+          <!-- Genel A4 PDF Yazdır -->
+          <button onclick="printBookPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#064E3B] text-white hover:bg-emerald-900 transition shadow-2xs">
+            <span>A4 Kitap / PDF Yazdır</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- Section Tabs -->
+    <nav class="no-print flex flex-wrap gap-2 mb-4" aria-label="Bölümler">
+      <button onclick="setSection('all')" id="tab-all" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#064E3B] text-white border border-[#064E3B] transition">
+        Tümü (565)
+      </button>
+      <button onclick="setSection(1)" id="tab-1" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:border-[#064E3B] transition">
+        1. Bölüm: Çok Sık (118)
+      </button>
+      <button onclick="setSection(2)" id="tab-2" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:border-[#064E3B] transition">
+        2. Bölüm: Orta Sık (164)
+      </button>
+      <button onclick="setSection(3)" id="tab-3" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:border-[#064E3B] transition">
+        3. Bölüm: Az Sık (283)
+      </button>
+      <button onclick="setSection('review')" id="tab-review" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 transition">
+        Tekrar Edeceklerim (<span id="tabReviewNum">0</span>)
+      </button>
+      <button onclick="setSection('learned')" id="tab-learned" class="sec-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-[#B45309] border border-amber-200 hover:bg-amber-50 transition">
+        Öğrendiklerim (<span id="tabLearnedNum">0</span>)
+      </button>
+    </nav>
+
+    <!-- Review Mode Context Banner (Visible only when Tekrar Edeceklerim tab is active) -->
+    <div id="reviewContextBanner" class="no-print hidden mb-4 p-4 rounded-2xl bg-rose-50/90 border border-rose-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-sm font-extrabold text-rose-950">Tekrar Edeceklerim Çalışma Alanı</div>
+        <p class="text-xs text-rose-800 mt-0.5">
+          Şu an yalnızca tekrar listesine eklediğiniz kökler görüntüleniyor. Bu görünümde <strong>Ezber Modu</strong> veya <strong>Kök Testi</strong> başlattığınızda yalnızca tekrar listenizdeki kökler sorulur.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="openQuizModal(true)" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700 transition">
+          Sadece Tekrar Listesini Test Et
+        </button>
+        <button onclick="printReviewSheetPDF()" class="px-3.5 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold hover:bg-rose-800 transition">
+          Tekrar Çalışma Kağıdı Yazdır (PDF)
+        </button>
+        <button onclick="clearReviewList()" class="px-3 py-2 rounded-xl bg-white border border-rose-300 text-rose-800 text-xs font-semibold hover:bg-rose-100 transition">
+          Listeyi Temizle
+        </button>
+      </div>
+    </div>
+
+    <!-- Search, Pagination Toggle & Alphabet Bar -->
+    <section class="no-print bg-white border border-stone-200 rounded-2xl p-4 mb-5 shadow-2xs space-y-3.5">
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch()"
+            placeholder="Kök no (#1 - #565), Arapça kök/kelime (كتب veya ك ت ب), Türkçe anlam veya sure (Bakara) ara..."
+            class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-stone-300 bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#064E3B] text-sm text-slate-900"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-3 text-slate-400 hover:text-slate-700 text-xs font-bold">
+            Temizle
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="viewAllToggleBtn" onclick="toggleShowAll()" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-semibold text-slate-700 transition">
+            Tümünü Göster (565)
+          </button>
+        </div>
+      </div>
+
+      <!-- Arabic Alphabet Jump Bar -->
+      <div class="pt-2 border-t border-stone-100">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Arapça Alfabe Dizini (İlk Kök Harfi)</span>
+          <button id="clearLetterBtn" onclick="setLetter('all')" class="hidden text-xs font-semibold text-[#064E3B] hover:underline">
+            Harf Filtresini Kaldır
+          </button>
+        </div>
+        <div id="alphabetBar" dir="rtl" lang="ar" class="flex flex-wrap gap-1"></div>
+      </div>
+    </section>
+
+    <!-- Pagination Top Controls -->
+    <div id="paginationBar" class="no-print flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-slate-600">
+      <div id="pageRangeLabel">Gösterilen: 1 – 50 / 565 kök</div>
+      <div class="flex items-center gap-1.5">
+        <button id="prevPageBtn" onclick="changePage(-1)" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 font-semibold">
+          ← Önceki 50
+        </button>
+        <span id="pageIndicator" class="px-2 font-bold text-slate-800">Sayfa 1 / 12</span>
+        <button id="nextPageBtn" onclick="changePage(1)" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 font-semibold">
+          Sonraki 50 →
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <section id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-stone-200 px-4">
+      <div class="font-arabic-root text-3xl text-slate-300 mb-1" dir="rtl" lang="ar">لَا يُوجَدُ</div>
+      <p id="emptyStateTitle" class="text-sm font-bold text-slate-700">Eşleşen kök kelime bulunamadı.</p>
+      <p id="emptyStateDesc" class="text-xs text-slate-500 mt-1 max-w-md mx-auto"></p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-[#064E3B] text-white text-xs font-semibold">
+        Tüm Kökleri Göster
+      </button>
+    </div>
+
+    <!-- Pagination Bottom Controls -->
+    <div id="paginationBarBottom" class="no-print flex items-center justify-center gap-2 mt-6 text-xs">
+      <button id="prevPageBtnBottom" onclick="changePage(-1)" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 font-semibold">
+        ← Önceki Sayfa
+      </button>
+      <span id="pageIndicatorBottom" class="px-3 font-bold text-slate-700">Sayfa 1 / 12</span>
+      <button id="nextPageBtnBottom" onclick="changePage(1)" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 disabled:opacity-40 font-semibold">
+        Sonraki Sayfa →
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toastNotice" class="no-print hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+
+  <!-- Quiz Modal -->
+  <div id="quizModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-[#B45309]">Kök Testi</span>
+          <select id="quizSectionSelect" onchange="nextQuizQuestion()" class="text-xs border border-stone-300 rounded-lg px-2 py-1 bg-[#FAF8F5] font-semibold text-slate-700">
+            <option value="all">Tüm Bölümler (565)</option>
+            <option value="review">Sadece Tekrar Edeceklerim</option>
+            <option value="1">1. Bölüm: Çok Sık (118)</option>
+            <option value="2">2. Bölüm: Orta Sık (164)</option>
+            <option value="3">3. Bölüm: Az Sık (283)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="quizScoreText" class="text-xs font-bold text-[#064E3B]">Skor: 0 / 0</span>
+          <button onclick="closeQuizModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-1.5">✕</button>
+        </div>
+      </div>
+      <div id="quizContainer" class="pt-4"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * COMPACT PIPE-DELIMITED DATASET OF ALL 565 ROOTS (IDs 1 to 565)
+     * Format per line: id|sec|root|word|tr|verse|ref|vtr
+     * Section 1: IDs 1..118 (118 roots)
+     * Section 2: IDs 119..282 (164 roots)
+     * Section 3: IDs 283..565 (283 roots)
+     */
+    const RAW_565_DATA = `
+1|1|أ ل ه|إِلٰهٌ|İlah, mabud, Allah|وَإِلٰهُكُمْ إِلٰهٌ وَاحِدٌ لَآ إِلٰهَ إِلَّا هُوَ|Bakara, 163|Sizin ilahınız tek bir ilahtır; O'ndan başka ilah yoktur.
+2|1|ق و ل|قَالَ|Söylemek, demek, söz|قَالَ رَبِّ اشْرَحْ لِي صَدْرِي|Tâhâ, 25|Musa: Rabbim, göğsüme genişlik ver dedi.
+3|1|ك و ن|كَانَ|Olmak, var olmak, bulunmak|إِنَّمَآ أَمْرُهُ إِذَآ أَرَادَ شَيْـًٔا أَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ|Yâsîn, 82|Bir şeyi dilediğinde O'nun emri sadece Ol demektir, o da oluverir.
+4|1|ر ب ب|رَبٌّ|Terbiye eden, sahip, Rab|اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ|Fâtiha, 2|Hamd, âlemlerin Rabbi Allah'a mahsustur.
+5|1|ع ل م|عَلِمَ|Bilmek, ilim, öğretmek, âlem|قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَآ إِلَّا مَا عَلَّمْتَنَا|Bakara, 32|Seni tenzih ederiz; Senin bize öğrettiğinden başka bilgimiz yoktur.
+6|1|أ م ن|آمَنَ|İman etmek, güvenmek, emanet|آمَنَ الرَّسُولُ بِمَآ أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ|Bakara, 285|Peygamber, Rabbinden kendisine indirilene iman etti.
+7|1|ك ف ر|كَفَرَ|İnkâr etmek, nankörlük etmek, örtmek|وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ|Bakara, 152|Bana şükredin, sakın Bana nankörlük etmeyin.
+8|1|ر س ل|أَرْسَلَ|Göndermek, elçi, peygamber|وَمَآ أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ|Enbiyâ, 107|Seni ancak âlemlere rahmet olarak gönderdik.
+9|1|أ ر ض|أَرْضٌ|Yeryüzü, toprak, ülke|وَلِلّٰهِ مُلْكُ السَّمٰوَاتِ وَالْأَرْضِ|Âl-i İmrân, 189|Göklerin ve yerin mülkü Allah'ındır.
+10|1|س م و|سَمَآءٌ|Gök, sema, yücelmek, isim|اَللّٰهُ نُورُ السَّمٰوَاتِ وَالْأَرْضِ|Nûr, 35|Allah, göklerin ve yerin nurudur.
+11|1|ع م ل|عَمِلَ|Çalışmak, iş yapmak, amel etmek|مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثٰى|Nahl, 97|Erkek veya kadın kim salih amel işlerse...
+12|1|ر ح م|رَحِمَ|Merhamet etmek, acımak, rahmet|وَكَتَبَ رَبُّكُمْ عَلٰى نَفْسِهِ الرَّحْمَةَ|En'âm, 54|Rabbiniz merhamet etmeyi kendi üzerine yazdı.
+13|1|ك ت ب|كَتَبَ|Yazmak, farz kılmak, kitap|ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ|Bakara, 2|Bu, kendisinde şüphe olmayan, muttakiler için yol gösterici kitaptır.
+14|1|ه د ي|هَدٰى|Doğru yola iletmek, hidayet vermek|اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ|Fâtiha, 6|Bizi dosdoğru yola ilet.
+15|1|ظ ل م|ظَلَمَ|Zulmetmek, haksızlık, karanlık|قَالَا رَبَّنَا ظَلَمْنَآ أَنْفُسَنَا|A'râf, 23|Rabbimiz, biz kendimize zulmettik dediler.
+16|1|ن ف س|نَفْسٌ|Can, nefis, ruh, öz, kendisi|لَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا|Bakara, 286|Allah hiçbir kimseye gücünün yeteceğinden fazlasını yüklemez.
+17|1|ن ز ل|أَنْزَلَ|İnmek, indirmek, vahyetmek|إِنَّآ أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ|Kadr, 1|Şüphesiz Biz onu Kadir Gecesinde indirdik.
+18|1|ذ ك ر|ذَكَرَ|Anmak, hatırlamak, öğüt, erkek|أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ|Ra'd, 28|Bilin ki kalpler ancak Allah'ı anmakla huzur bulur.
+19|1|ح ق ق|حَقٌّ|Hak, gerçek, doğru, sabit olmak|وَقُلْ جَآءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ|İsrâ, 81|De ki: Hak geldi, batıl yıkılıp gitti.
+20|1|ع ب د|عَبَدَ|Kulluk etmek, ibadet etmek, kul|إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ|Fâtiha, 5|Yalnız Sana kulluk eder ve yalnız Senden yardım dileriz.
+21|1|خ ل ق|خَلَقَ|Yaratmak, takdir etmek, yaratılış|اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ|Alak, 1|Yaratan Rabbinin adıyla oku.
+22|1|و ق ي|اِتَّقٰى|Korunmak, sakınmak, takva sahibi olmak|وَمَنْ يَتَّقِ اللّٰهَ يَجْعَلْ لَهُ مَخْرَجًا|Talâk, 2|Kim Allah'tan sakınırsa Allah ona bir çıkış yolu açar.
+23|1|غ ف ر|غَفَرَ|Bağışlamak, örtmek, mağfiret etmek|إِنَّ اللّٰهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا|Zümer, 53|Şüphesiz Allah bütün günahları bağışlar.
+24|1|ح ك م|حَكَمَ|Hüküm vermek, yargılamak, hikmet|يُؤْتِي الْحِكْمَةَ مَنْ يَشَآءُ|Bakara, 269|Allah hikmeti dilediğine verir.
+25|1|ج ع ل|جَعَلَ|Kılmak, yapmak, yerleştirmek|وَجَعَلْنَا مِنَ الْمَآءِ كُلَّ شَيْءٍ حَيٍّ|Enbiyâ, 30|Her canlı şeyi sudan yarattık/kıldık.
+26|1|ر أ ي|رَأٰى|Görmek, düşünmek, görüş|أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ|Fîl, 1|Rabbinin fil sahiplerine ne yaptığını görmedin mi?
+27|1|أ ت ي|أَتٰى|Gelmek, getirmek, vermek|رَبَّنَآ آتِنَا فِي الدُّنْيَا حَسَنَةً|Bakara, 201|Rabbimiz, bize dünyada da iyilik ver.
+28|1|ش ي أ|شَآءَ|Dilemek, istemek, şey|وَمَا تَشَآءُونَ إِلَّآ أَنْ يَشَآءَ اللّٰهُ|İnsân, 30|Allah dilemedikçe siz dileyemezsiniz.
+29|1|ض ل ل|ضَلَّ|Yoldan sapmak, şaşırmak, dalalet|وَوَجَدَكَ ضَآلًّا فَهَدٰى|Duhâ, 7|Seni şaşkın halde bulup doğru yola iletmedi mi?
+30|1|س م ع|سَمِعَ|İşitmek, duymak, dinlemek|وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا|Bakara, 285|İşittik ve itaat ettik, affını dileriz Rabbimiz dediler.
+31|1|ح س ن|أَحْسَنَ|İyilik yapmak, güzel olmak, ihsan|وَأَحْسِنُوآ إِنَّ اللّٰهَ يُحِبُّ الْمُحْسِنِينَ|Bakara, 195|İyilik edin; şüphesiz Allah iyilik edenleri sever.
+32|1|ج ز ي|جَزٰى|Karşılık vermek, ödüllendirmek, ceza|هَلْ جَزَآءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ|Rahmân, 60|İyiliğin karşılığı iyilikten başka bir şey midir?
+33|1|ق ل ب|قَلْبٌ|Kalp, gönül, çevirmek, döndürmek|إِلَّا مَنْ أَتَى اللّٰهَ بِقَلْبٍ سَلِيمٍ|Şuarâ, 89|Ancak Allah'a selim bir kalp ile gelenler kurtulur.
+34|1|و ل ي|وَلِيٌّ|Dost, yardımcı, veli, yönetici, dönmek|اَللّٰهُ وَلِيُّ الَّذِينَ آمَنُوا|Bakara, 257|Allah, iman edenlerin dostudur.
+35|1|ن ص ر|نَصَرَ|Yardım etmek, zafer vermek, yardımcı|إِنْ تَنْصُرُوا اللّٰهَ يَنْصُرْكُمْ|Muhammed, 7|Eğer siz Allah'a yardım ederseniz O da size yardım eder.
+36|1|ص د ق|صَدَقَ|Doğru söylemek, sadık olmak, sadaka|وَكُونُوا مَعَ الصَّادِقِينَ|Tevbe, 119|Doğrularla beraber olun.
+37|1|ب ص ر|بَصُرَ|Görmek, basiret, göz, delil|وَهُوَ السَّمِيعُ الْبَصِيرُ|Şûrâ, 11|O, hakkıyla işitendir, hakkıyla görendir.
+38|1|س ل م|سَلِمَ|Barış, esenlik, teslim olmak, İslam|وَاللّٰهُ يَدْعُو إِلٰى دَارِ السَّلَامِ|Yûnus, 10|Allah esenlik yurduna çağırır.
+39|1|ع ذ ب|عَذَّبَ|Azap etmek, cezalandırmak, tatlı su|وَمَا كُنَّا مُعَذِّبِينَ حَتّٰى نَبْعَثَ رَسُولًا|İsrâ, 15|Biz bir elçi göndermedikçe azap edici değiliz.
+40|1|ب ي ن|بَيَّنَ|Açıklamak, apaçık olmak, arasında|قَدْ بَيَّنَّا لَكُمُ الْآيَاتِ إِنْ كُنْتُمْ تَعْقِلُونَ|Âl-i İmrân, 118|Eğer aklederseniz ayetleri size açıkladık.
+41|1|ح ي ي|حَيِيَ|Yaşamak, diri olmak, hayat, utanmak|وَهُوَ الَّذِي أَحْيَاكُمْ ثُمَّ يُمِيتُكُمْ|Hac, 66|Sizi dirilten, sonra öldürecek olan O'dur.
+42|1|م و ت|مَاتَ|Ölmek, cansız olmak, ölüm|كُلُّ نَفْسٍ ذَآئِقَةُ الْمَوْتِ|Âl-i İmrân, 185|Her nefis ölümü tadacaktır.
+43|1|ب ش ر|بَشَّرَ|Müjdelemek, insan, beşer|لَهُمُ الْبُشْرٰى فِي الْحَيٰوةِ الدُّنْيَا|Yûnus, 64|Dünya hayatında onlar için müjde vardır.
+44|1|ك ذ ب|كَذَبَ|Yalan söylemek, yalanlamak|فَبِأَيِّ آلَآءِ رَبِّكُمَا تُكَذِّبَانِ|Rahmân, 13|O halde Rabbinizin hangi nimetlerini yalanlıyorsunuz?
+45|1|د ع و|دَعَا|Çağırmak, dua etmek, davet etmek|اُدْعُونِي أَسْتَجِبْ لَكُمْ|Mü'min, 60|Bana dua edin, size karşılık vereyim.
+46|1|ن ف ق|أَنْفَقَ|Harcamak (infak), ikiyüzlülük (nifak)|وَمَآ أَنْفَقْتُمْ مِنْ شَيْءٍ فَهُوَ يُخْلِفُهُ|Sebe', 34|Hayır yolunda ne harcarsanız Allah yerini doldurur.
+47|1|ف ع ل|فَعَلَ|Yapmak, işlemek, eylem|وَالَّذِينَ هُمْ لِلزَّكٰوةِ فَاعِلُونَ|Mü'minûn, 4|Onlar ki zekâtı yerine getirirler.
+48|1|ق د ر|قَدَرَ|Gücü yetmek, ölçü ile takdir etmek|وَاللّٰهُ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ|Bakara, 284|Allah her şeye hakkıyla kadirdir.
+49|1|ص ل ح|صَلَحَ|İyi ve düzgün olmak, ıslah etmek, salih|إِنَّ اللّٰهَ يُحِبُّ الْمُحْسِنِينَ وَالصَّالِحِينَ|Bakara, 222|Şüphesiz Allah iyi ve temiz olanları sever.
+50|1|خ ر ج|خَرَجَ|Çıkmak, çıkarmak, hariç|يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ|En'âm, 95|Ölüden diriyi çıkarır.
+51|1|د خ ل|دَخَلَ|Girmek, girdirmek, dahil olmak|فَادْخُلِي فِي عِبَادِي ۝ وَادْخُلِي جَنَّتِي|Fecr, 29-30|Kullarımın arasına gir ve cennetime gir!
+52|1|ص ب ر|صَبَرَ|Sabretmek, direnmek, sebat etmek|إِنَّ اللّٰهَ مَعَ الصَّابِرِينَ|Bakara, 153|Şüphesiz Allah sabredenlerle beraberdir.
+53|1|ج ن ن|جَنَّةٌ|Cennet, bahçe, örtmek, cin|وَبَشِّرِ الَّذِينَ آمَنُوا أَنَّ لَهُمْ جَنَّاتٍ|Bakara, 25|İman edenlere kendileri için cennetler olduğunu müjdele.
+54|1|ن و ر|نُورٌ|Nur, ışık, aydınlatmak, ateş|يَهْدِي اللّٰهُ لِنُورِهِ مَنْ يَشَآءُ|Nûr, 35|Allah dilediğini kendi nuruna iletir.
+55|1|ع ز ز|عَزَّ|Üstün olmak, izzetli olmak, aziz|وَلِلّٰهِ الْعِزَّةُ وَلِرَسُولِهِ وَلِلْمُؤْمِنِينَ|Münâfikûn, 8|İzzet yalnız Allah'ın, Resûlü'nün ve mü'minlerindir.
+56|1|ر ز ق|رَزَقَ|Rızık vermek, geçindirmek, rızık|وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ|Bakara, 3|Kendilerine rızık olarak verdiklerimizden infak ederler.
+57|1|ق ت ل|قَتَلَ|Öldürmek, savaşmak, çarpışmak|وَقَاتِلُوا فِي سَبِيلِ اللّٰهِ|Bakara, 190|Allah yolunda savaşın.
+58|1|س ب ح|سَبَّحَ|Tesbih etmek, yüceltmek, yüzmek|يُسَبِّحُ لِلّٰهِ مَا فِي السَّمٰوَاتِ|Cum'a, 62|Göklerde olanlar Allah'ı tesbih eder.
+59|1|ت و ب|تَابَ|Tövbe etmek, dönmek, tövbeyi kabul etmek|وَتُوبُوآ إِلَى اللّٰهِ جَمِيعًا أَيُّهَ الْمُؤْمِنُونَ|Nûr, 31|Ey mü'minler, hep birlikte Allah'a tövbe edin.
+60|1|خ و ف|خَافَ|Korkmak, endişe etmek, korku|فَلَا تَخَافُوهُمْ وَخَافُونِ إِنْ كُنْتُمْ مُؤْمِنِينَ|Âl-i İmrân, 175|Onlardan korkmayın, eğer mü'minseniz Benden korkun.
+61|1|ح ب ب|أَحَبَّ|Sevmek, muhabbet beslemek, tane|قُلْ إِنْ كُنْتُمْ تُحِبُّونَ اللّٰهَ فَاتَّبِعُونِي|Âl-i İmrân, 31|De ki: Eğer Allah'ı seviyorsanız bana uyun.
+62|1|ش ك ر|شَكَرَ|Şükretmek, teşekkür etmek, karşılık vermek|لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ|İbrâhîm, 7|Eğer şükrederseniz elbette size artırırım.
+63|1|و ع د|وَعَدَ|Söz vermek, vaat etmek, tehdit|إِنَّ وَعْدَ اللّٰهِ حَقٌّ|Yûnus, 55|Şüphesiz Allah'ın vaadi gerçektir.
+64|1|م ل ك|مَلَكَ|Sahip olmak, hükmetmek, mülk, melek|مَالِكِ يَوْمِ الدِّينِ|Fâtiha, 4|Din (hesap) gününün sahibi.
+65|1|ط و ع|أَطَاعَ|İtaat etmek, boyun eğmek, gönüllü olmak|مَنْ يُطِعِ الرَّسُولَ فَقَدْ أَطَاعَ اللّٰهَ|Nisâ, 80|Kim Resûl'e itaat ederse Allah'a itaat etmiş olur.
+66|1|و ك ل|تَوَكَّلَ|Güvenip dayanmak, tevekkül etmek, vekil|وَمَنْ يَتَوَكَّلْ عَلَى اللّٰهِ فَهُوَ حَسْبُهُ|Talâk, 3|Kim Allah'a tevekkül ederse O kendisine yeter.
+67|1|ح م د|حَمِدَ|Övmek, hamd etmek, şükretmek|وَقَالُوا الْحَمْدُ لِلّٰهِ الَّذِي أَذْهَبَ عَنَّا الْحَزَنَ|Fâtır, 34|Bizden tasayı gideren Allah'a hamdolsun dediler.
+68|1|ب ع ث|بَعَثَ|Göndermek, diriltmek, uyandırmak|ثُمَّ بَعَثْنَاكُمْ مِنْ بَعْدِ مَوْتِكُمْ|Bakara, 56|Sonra ölümünüzün ardından sizi dirilttik.
+69|1|س أ ل|سَأَلَ|Sormak, istemek, dilenmek|وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ|Bakara, 186|Kullarım sana Beni sorduğunda bilsinler ki Ben çok yakınım.
+70|1|ف س د|أَفْسَدَ|Bozgunculuk yapmak, bozulmak, fesat|وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا|A'râf, 56|Islah edildikten sonra yeryüzünde bozgunculuk yapmayın.
+71|1|غ ي ب|غَيْبٌ|Gizli kalmak, görünmeyen, gayb|الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ|Bakara, 3|Onlar gayba iman ederler.
+72|1|ز ك و|زَكٰى|Arınmak, temizlenmek, artmak, zekât|قَدْ أَفْلَحَ مَنْ زَكّٰىهَا|Şems, 9|Nefsini arındıran elbette kurtuluşa ermiştir.
+73|1|ق ر أ|قَرَأَ|Okumak, toplamak, Kur'an|اِقْرَأْ وَرَبُّكَ الْأَكْرَمُ|Alak, 3|Oku! Rabbin en büyük kerem sahibidir.
+74|1|ص ل و|صَلّٰى|Namaz kılmak, dua etmek, salat|وَأَقِيمُوا الصَّلٰوةَ وَآتُوا الزَّكٰوةَ|Bakara, 43|Namazı dosdoğru kılın, zekâtı verin.
+75|1|ق و م|قَامَ|Ayağa kalkmak, doğrultmak, kavim, kıyamet|يَا أَيُّهَا الْمُزَّمِّلُ ۝ قُمِ اللَّيْلَ إِلَّا قَلِيلًا|Müzzemmil, 1-2|Ey örtüsüne bürünen! Geceleyin kalk (namaz kıl).
+76|1|ر ج ع|رَجَعَ|Dönmek, geri çevirmek, dönüş|إِنَّا لِلّٰهِ وَإِنَّآ إِلَيْهِ رَاجِعُونَ|Bakara, 156|Biz Allah'a aidiz ve sonunda O'na döneceğiz.
+77|1|ن ذ ر|أَنْذَرَ|Uyarmak, korkutmak, uyarıcı|إِنَّمَآ أَنْتَ مُنْذِرٌ وَلِكُلِّ قَوْمٍ هَادٍ|Ra'd, 7|Sen ancak bir uyarıcısın.
+78|1|ش ه د|شَهِدَ|Şahitlik etmek, görmek, hazır bulunmak|شَهِدَ اللّٰهُ أَنَّهُ لَآ إِلٰهَ إِلَّا هُوَ|Âl-i İmrân, 18|Allah, kendisinden başka ilah olmadığına şahitlik etti.
+79|1|س ج د|سَجَدَ|Secde etmek, boyun eğmek, mescit|وَاسْجُدْ وَاقْتَرِبْ|Alak, 19|Secde et ve (Rabbine) yaklaş!
+80|1|ف ر ق|فَرَّقَ|Ayırmak, fark, Kur'an (Furkan), fırka|شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ هُدًى وَالْفُرْقَانِ|Bakara, 185|Ramazan ayı, hak ile batılı ayıran Furkan'ın indirildiği aydır.
+81|1|ع ق ل|عَقَلَ|Akletmek, düşünmek, anlamak, bağlamak|أَفَلَا تَعْقِلُونَ|Bakara, 44|Hiç aklınızı kullanmıyor musunuz?
+82|1|ف ق ه|فَقِهَ|Derinlemesine anlamak, kavramak, fıkıh|لِيَتَفَقَّهُوا فِي الدِّينِ|Tevbe, 122|Dinde derin anlayış kazansınlar diye...
+83|1|ش ر ك|أَشْرَكَ|Ortak koşmak, şirk, ortak|إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ|Lokmân, 13|Şüphesiz şirk çok büyük bir zulümdür.
+84|1|و ج د|وَجَدَ|Bulmak, rastlamak, var olmak|وَوَجَدَكَ عَآئِلًا فَأَغْنٰى|Duhâ, 8|Seni yoksul bulup zengin etmedi mi?
+85|1|ك ب ر|كَبُرَ|Büyük olmak, kibirlenmek, tekbir|وَرَبَّكَ فَكَبِّرْ|Müddessir, 3|Ve sadece Rabbini yücelt (tekbir et).
+86|1|ع ظ م|عَظُمَ|Büyük ve yüce olmak, azamet, kemik|فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظِيمِ|Vâkıa, 74|Öyleyse yüce Rabbinin adıyla tesbih et.
+87|1|ك ر م|كَرُمَ|Cömert ve değerli olmak, ikram etmek|إِنَّ أَكْرَمَكُمْ عِنْدَ اللّٰهِ أَتْقٰىكُمْ|Hucurât, 13|Allah katında en değerliniz, O'ndan en çok sakınanıdır.
+88|1|و ه ب|وَهَبَ|Bağışlamak, hibe etmek, karşılıksız vermek|رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ|Furkân, 74|Rabbimiz, bize eşlerimizden ve çocuklarımızdan göz aydınlığı bağışla.
+89|1|ن ع م|نَعِمَ|Nimet vermek, refah, nimet, evet|وَإِنْ تَعُدُّوا نِعْمَتَ اللّٰهِ لَا تُحْصُوهَا|İbrâhîm, 34|Allah'ın nimetini saymaya kalksanız sayamazsınız.
+90|1|ف ض ل|فَضْلٌ|Lütuf, fazilet, üstünlük, artmak|ذٰلِكَ فَضْلُ اللّٰهِ يُؤْتِيهِ مَنْ يَشَآءُ|Cum'a, 4|Bu, Allah'ın lütfudur; onu dilediğine verir.
+91|1|ب ل غ|بَلَغَ|Ulaşmak, erişmek, tebliğ etmek|يَآ أَيُّهَا الرَّسُولُ بَلِّغْ مَآ أُنْزِلَ إِلَيْكَ|Mâide, 67|Ey Peygamber, Rabbinden sana indirileni tebliğ et.
+92|1|ج م ع|جَمَعَ|Toplamak, bir araya getirmek, cuma, bütün|رَبَّنَآ إِنَّكَ جَامِعُ النَّاسِ لِيَوْمٍ لَا رَيْبَ فِيهِ|Âl-i İmrân, 9|Rabbimiz, geleceğinde şüphe olmayan bir günde insanları toplayacaksın.
+93|1|ح س ب|حَسِبَ|Hesaba çekmek, sanmak, yetmek, hesap|حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ|Âl-i İmrân, 173|Allah bize yeter, O ne güzel vekildir.
+94|1|خ س ر|خَسِرَ|Zarar etmek, ziyana uğramak, hüsrana düşmek|إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ|Asr, 2|Şüphesiz insan büyük bir ziyan içindedir.
+95|1|ر ض و|رَضِيَ|Razı olmak, hoşnut olmak, rıza|رَضِيَ اللّٰهُ عَنْهُمْ وَرَضُوا عَنْهُ|Beyyine, 8|Allah onlardan razı olmuştur, onlar da Allah'tan razı olmuşlardır.
+96|1|س ب ل|سَبِيلٌ|Yol, cadde, yöntem, sebîl|اُدْعُ إِلٰى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ|Nahl, 125|Rabbinin yoluna hikmetle davet et.
+97|1|ص ر ط|صِرَاطٌ|Dosdoğru yol, cadde, sırat|وَأَنَّ هٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ|En'âm, 153|Şüphesiz bu Benim dosdoğru yolumdur, ona uyun.
+98|1|ط ه ر|طَهُرَ|Temizlenmek, arınmak, tertemiz|إِنَّ اللّٰهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ|Bakara, 222|Allah çok tövbe edenleri ve çok temizlenenleri sever.
+99|1|ع ف و|عَفَا|Affetmek, bağışlamak, silmek, ihtiyaç fazlası|خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ|A'râf, 199|Sen af yolunu tut ve iyiliği emret.
+100|1|ف ت ح|فَتَحَ|Açmak, fethetmek, hüküm vermek|إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا|Fetih, 1|Şüphesiz Biz sana apaçık bir fetih verdik.
+101|1|ف ل ح|أَفْلَحَ|Kurtuluşa ermek, felah bulmak, başarmak|قَدْ أَفْلَحَ الْمُؤْمِنُونَ|Mü'minûn, 1|Mü'minler gerçekten kurtuluşa ermişlerdir.
+102|1|ق ر ب|قَرُبَ|Yaklaşmak, yakın olmak, akraba, kurban|وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ|Bakara, 186|Kullarım Beni sorduğunda bilsinler ki Ben çok yakınım.
+103|1|ق س ط|قِسْطٌ|Adalet, hakkaniyet, ölçü, adil olmak|إِنَّ اللّٰهَ يُحِبُّ الْمُقْسِطِينَ|Mâide, 42|Şüphesiz Allah adaletle hükmedenleri sever.
+104|1|ك ف ي|كَفٰى|Yetmek, kâfi gelmek|وَكَفٰى بِاللّٰهِ وَكِيلًا|Nisâ, 81|Vekil olarak Allah yeter.
+105|1|ل ط ف|لَطِيفٌ|Lütufkâr olmak, ince ve gizli işleri bilen|اَللّٰهُ لَطِيفٌ بِعِبَادِهِ|Şûrâ, 19|Allah kullarına karşı çok lütufkârdır.
+106|1|م ت ع|مَتَّعَ|Faydalandırmak, geçindirmek, dünya metâı|وَمَا الْحَيٰوةُ الدُّنْيَآ إِلَّا مَتَاعُ الْغُرُورِ|Âl-i İmrân, 185|Dünya hayatı aldatıcı bir geçimlikten başka bir şey değildir.
+107|1|ن ج و|نَجّٰى|Kurtarmak, kurtulmak, fısıldaşmak|فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ|Yûnus, 92|Bugün senin bedenini kurtaracağız.
+108|1|ه ل ك|هَلَكَ|Helak olmak, yok olmak, mahvolmak|كُلُّ شَيْءٍ هَالِكٌ إِلَّا وَجْهَهُ|Kasas, 88|O'nun zatından başka her şey yok olucudur.
+109|1|و ر ث|وَرِثَ|Mirasçı olmak, varis kılmak, miras|أُولٰئِكَ هُمُ الْوَارِثُونَ|Mü'minûn, 10|İşte asıl varis olanlar onlardır.
+110|1|و س ع|وَسِعَ|Geniş olmak, kapsamak, güç yetirmek|رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَحْمَةً وَعِلْمًا|Mü'min, 7|Rabbimiz, rahmetin ve ilmin her şeyi kuşatmıştır.
+111|1|ي س ر|يَسَّرَ|Kolaylaştırmak, kolaylık, kumar|فَإِنَّ مَعَ الْعُسْرِ يُسْرًا|İnşirâh, 5|Şüphesiz güçlükle beraber bir kolaylık vardır.
+112|1|ي ق ن|أَيْقَنَ|Kesin olarak bilmek, yakîn sahibi olmak|وَبِالْآخِرَةِ هُمْ يُوقِنُونَ|Bakara, 4|Ve ahirete kesin olarak iman ederler.
+113|1|ب ر ر|بِرٌّ|İyilik, ihsan, kara parçası, itaatkâr|لَنْ تَنَالُوا الْبِرَّ حَتّٰى تُنْفِقُوا مِمَّا تُحِبُّونَ|Âl-i İmrân, 92|Sevdiğiniz şeylerden infak etmedikçe iyiliğe eremezsiniz.
+114|1|ب ط ل|بَطَلَ|Batıl olmak, boşa gitmek, geçersiz|وَلَا تَلْبِسُوا الْحَقَّ بِالْبَاطِلِ|Bakara, 42|Hakkı batılla karıştırmayın.
+115|1|ت ل و|تَلَا|Okumak, tilavet etmek, tabi olmak|يَتْلُو عَلَيْهِمْ آيَاتِهِ وَيُزَكِّيهِمْ|Cum'a, 2|Onlara ayetlerini okur ve onları arındırır.
+116|1|ث و ب|ثَوَابٌ|Sevap, karşılık, elbise, dönmek|فَآتَاهُمُ اللّٰهُ ثَوَابَ الدُّنْيَا وَحُسْنَ ثَوَابِ الْآخِرَةِ|Âl-i İmrân, 148|Allah onlara dünya nimetini ve ahiret sevabının güzelini verdi.
+117|1|ج ه د|جَاهَدَ|Çaba göstermek, gayret, cihad etmek|وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا|Ankebût, 69|Bizim uğrumuzda cihad edenleri yollarımıza iletiriz.
+118|1|ح ف ظ|حَفِظَ|Korumak, muhafaza etmek, ezberlemek|فَاللّٰهُ خَيْرٌ حَافِظًا وَهُوَ أَرْحَمُ الرَّاحِمِينَ|Yûsuf, 64|En hayırlı koruyucu Allah'tır.
+119|2|أ ب ي|أَبٰى|Kaçınmak, yüz çevirmek, razı olmamak|إِلَّآ إِبْلِيسَ أَبٰى وَاسْتَكْبَرَ|Bakara, 34|İblis hariç; o diretti ve kibirlendi.
+120|2|أ ث ر|آثَرَ|Tercih etmek, üstün tutmak, iz, eser|بَلْ تُؤْثِرُونَ الْحَيٰوةَ الدُّنْيَا|A'lâ, 16|Fakat siz dünya hayatını tercih ediyorsunuz.
+121|2|أ ث م|إِثْمٌ|Günah, suç, vebal|إِنَّ بَعْضَ الظَّنِّ إِثْمٌ|Hucurât, 12|Şüphesiz zannın bir kısmı günahtır.
+122|2|أ ج ر|أَجْرٌ|Ücret, ecir, mükâfat, karşılık|فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ|Tîn, 6|Onlar için kesintisiz bir mükâfat vardır.
+123|2|أ خ ذ|أَخَذَ|Almak, yakalamak, tutmak, ahit|لَا يُؤَاخِذُكُمُ اللّٰهُ بِاللَّغْوِ فِي أَيْمَانِكُمْ|Bakara, 225|Allah sizi kasıtsız yeminlerinizden sorumlu tutmaz.
+124|2|أ خ ر|آخِرٌ|Son, sonra, ahiret, diğer, ertelemek|وَلَلْآخِرَةُ خَيْرٌ لَكَ مِنَ الْأُولٰى|Duhâ, 4|Elbette ahiret senin için dünyadan daha hayırlıdır.
+125|2|أ ذ ن|أَذِنَ|İzin vermek, kulak vermek, bildirmek|مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ|Bakara, 255|O'nun izni olmadan katında kim şefaat edebilir?
+126|2|أ س ف|أَسِفَ|Üzülmek, kederlenmek, öfkelenmek|فَلَمَّآ آسَفُونَا انْتَقَمْنَا مِنْهُمْ|Zuhruf, 55|Bizi öfkelendirdiklerinde onlardan intikam aldık.
+127|2|أ ك ل|أَكَلَ|Yemek, tüketmek, yiyecek|كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ|Bakara, 172|Size rızık olarak verdiklerimizin temizlerinden yiyin.
+128|2|أ ل ف|أَلَّفَ|Isındırmak, uzlaştırmak, bin, ülfet|فَأَلَّفَ بَيْنَ قُلُوبِكُمْ فَأَصْبَحْتُمْ بِنِعْمَتِهِ إِخْوَانًا|Âl-i İmrân, 103|Kalplerinizi uzlaştırdı da O'nun nimetiyle kardeş oldunuz.
+129|2|أ م ر|أَمَرَ|Emretmek, iş, durum, emir|إِنَّ اللّٰهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ|Nahl, 90|Şüphesiz Allah adaleti ve iyiliği emreder.
+130|2|ب د أ|بَدَأَ|Başlamak, ilk defa yaratmak|كَمَا بَدَأَكُمْ تَعُودُونَ|A'râf, 29|Sizi ilk yarattığı gibi O'na döneceksiniz.
+131|2|ب د ل|بَدَّلَ|Değiştirmek, yerine koymak|فَأُولٰئِكَ يُبَدِّلُ اللّٰهُ سَيِّئَاتِهِمْ حَسَنَاتٍ|Furkân, 70|Allah onların kötülüklerini iyiliklere çevirir.
+132|2|ب ذ ر|بَذَّرَ|Saçıp savurmak, israf etmek|وَلَا تُبَذِّرْ تَبْذِيرًا|İsrâ, 26|Saçıp savurma (israf etme).
+133|2|ب ر أ|بَرِئَ|Uzak olmak, temize çıkmak, yaratmak|هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ|Haşr, 24|O yaratan, var eden, şekil veren Allah'tır.
+134|2|ب ر ك|بَارَكَ|Bereketli kılmak, mübarek, yüce|وَهٰذَا كِتَابٌ أَنْزَلْنَاهُ مُبَارَكٌ|En'âm, 155|Bu, indirdiğimiz mübarek bir kitaptır.
+135|2|ب س ط|بَسَطَ|Yaymak, genişletmek, açmak, bol vermek|وَاللّٰهُ يَقْبِضُ وَيَبْسُطُ|Bakara, 245|Daraltan da genişleten de Allah'tır.
+136|2|ب غ ض|بَغْضَآءُ|Kin, nefret, buğz etmek|وَالْبَغْضَآءَ إِلٰى يَوْمِ الْقِيٰمَةِ|Mâide, 14|Kıyamet gününe kadar kin ve düşmanlık...
+137|2|ب غ ي|بَغٰى|Azgınlık etmek, istemek, aramak|إِنَّمَا بَغْيُكُمْ عَلٰى أَنْفُسِكُمْ|Yûnus, 23|Azgınlığınız ancak kendi aleyhinizedir.
+138|2|ب ق ي|بَقِيَ|Kalmak, baki olmak, devam etmek|وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِنْدَ رَبِّكَ|Kehf, 46|Baki kalacak salih ameller Rabbin katında daha hayırlıdır.
+139|2|ب ك ي|بَكٰى|Ağlamak, ağlatmak|وَأَنَّهُ هُوَ أَضْحَكَ وَأَبْكٰى|Necm, 43|Güldüren de ağlatan da O'dur.
+140|2|ب ل و|بَلَا|Sınamak, imtihan etmek, bela, nimet|لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا|Mülk, 2|Hanginizin daha güzel amel yapacağını sınamak için...
+141|2|ب ن ي|بَنٰى|Bina etmek, inşa etmek, oğul|وَالسَّمَآءَ بَنَيْنَاهَا بِأَيْدٍ|Zâriyât, 47|Göğü kudretimizle Biz bina ettik.
+142|2|ب ه ت|بُهْتَانٌ|İftira, şaşırmak, hayrette kalmak|فَقَدِ افْتَرٰى إِثْمًا عَظِيمًا وَبُهْتَانًا|Nisâ, 112|Büyük bir günah ve iftira yüklenmiş olur.
+143|2|ب و أ|بَوَّأَ|Yerleştirmek, dönmek, yurt edinmek|وَلَقَدْ بَوَّأْنَا بَنِي إِسْرَآئِيلَ مُبَوَّأَ صِدْقٍ|Yûnus, 93|İsrailoğullarını güzel bir yurda yerleştirdik.
+144|2|ب ي ع|بَاعَ|Satmak, satın almak, biat etmek|إِنَّ اللّٰهَ اشْتَرٰى مِنَ الْمُؤْمِنِينَ أَنْفُسَهُمْ|Tevbe, 111|Allah mü'minlerden canlarını satın almıştır.
+145|2|ت ب ع|تَبِعَ|Uymak, tabi olmak, izlemek|فَمَنْ تَبِعَ هُدَايَ فَلَا خَوْفٌ عَلَيْهِمْ|Bakara, 38|Kim Benim hidayetime uyarsa onlara korku yoktur.
+146|2|ت ج ر|تِجَارَةٌ|Ticaret yapmak, alışveriş|تِجَارَةً لَنْ تَبُورَ|Fâtır, 29|Asla zarar etmeyecek bir ticaret umarlar.
+147|2|ت ر ب|تُرَابٌ|Toprak, toz, yaşıt|خَلَقَكُمْ مِنْ تُرَابٍ|Rûm, 20|Sizi topraktan yaratması O'nun ayetlerindendir.
+148|2|ت ر ك|تَرَكَ|Terk etmek, bırakmak, vazgeçmek|وَتَرَكْنَا عَلَيْهِ فِي الْآخِرِينَ|Sâffât, 78|Sonradan gelenler arasında ona iyi bir nam bıraktık.
+149|2|ت م م|تَمَّ|Tamamlamak, tam olmak, bitmek|الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي|Mâide, 3|Bugün dininizi kemale erdirdim ve nimetimi tamamladım.
+150|2|ث ب ت|ثَبَتَ|Sabit kalmak, sağlamlaştırmak, sebat|يُثَبِّتُ اللّٰهُ الَّذِينَ آمَنُوا بِالْقَوْلِ الثَّابِتِ|İbrâhîm, 27|Allah iman edenleri sağlam sözle sabit kılar.
+151|2|ث ق ل|ثَقُلَ|Ağır gelmek, ağırlık, yük|فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ|Kâria, 6|Kimin tartıları ağır gelirse...
+152|2|ث م ر|ثَمَرٌ|Meyve, ürün, semere|كُلُوا مِنْ ثَمَرِهِ إِذَآ أَثْمَرَ|En'âm, 141|Meyve verdiği zaman meyvesinden yiyin.
+153|2|ج ب ر|جَبَّارٌ|Zorba, cebbar, onaran, yüce|هُوَ اللّٰهُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ|Haşr, 23|O, Azîz, Cebbâr ve Mütekebbir olan Allah'tır.
+154|2|ج ب ل|جَبَلٌ|Dağ, yaratılış, topluluk|وَالْجِبَالَ أَوْتَادًا|Nebe', 7|Dağları da birer kazık kılmadık mı?
+155|2|ج د ل|جَادَلَ|Tartışmak, mücadele etmek|وَجَادِلْهُمْ بِالَّتِي هِيَ أَحْسَنُ|Nahl, 125|Onlarla en güzel şekilde mücadele et.
+156|2|ج ر م|أَجْرَمَ|Suç işlemek, günahkâr (mücrim)|إِنَّا مِنَ الْمُجْرِمِينَ مُنْتَقِمُونَ|Secde, 22|Şüphesiz Biz suçlulardan intikam alıcıyız.
+157|2|ج ر ي|جَرٰى|Akmak, yürümek, gemi, cariye|جَنَّاتٍ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ|Bakara, 25|Altından ırmaklar akan cennetler...
+158|2|ج ل س|مَجْلِسٌ|Oturmak, meclis, toplantı yeri|إِذَا قِيلَ لَكُمْ تَفَسَّحُوا فِي الْمَجَالِسِ|Mücâdele, 11|Size meclislerde yer açın denildiğinde...
+159|2|ج ن ح|جُنَاحٌ|Günah, vebal, kanat, meyletmek|وَإِنْ جَنَحُوا لِلسَّلْمِ فَاجْنَحْ لَهَا|Enfâl, 61|Eğer barışa yanaşırlarsa sen de ona yanaş.
+160|2|ج ن د|جُنْدٌ|Ordu, asker, yardımcı topluluk|وَإِنَّ جُنْدَنَا لَهُمُ الْغَالِبُونَ|Sâffât, 173|Şüphesiz Bizim ordumuz mutlaka galip gelecektir.
+161|2|ج و ز|تَجَاوَزَ|Geçmek, aşmak, bağışlamak|وَنَتَجَاوَزُ عَنْ سَيِّئَاتِهِمْ|Ahkâf, 16|Onların kötülüklerini bağışlarız.
+162|2|ح ب ط|حَبِطَ|Boşa gitmek, ameli silinmek|فَحَبِطَتْ أَعْمَالُهُمْ فِي الدُّنْيَا وَالْآخِرَةِ|Bakara, 217|Onların amelleri dünyada da ahirette de boşa gitmiştir.
+163|2|ح ج ج|حَجَّ|Haccetmek, delil getirmek, tartışmak|وَلِلّٰهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ|Âl-i İmrân, 97|Ona yol bulabilenlerin Beyt'i haccetmesi Allah'ın insanlar üzerindeki hakkıdır.
+164|2|ح د ث|حَدَّثَ|Anlatmak, söz, yeni meydana gelmek|وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ|Duhâ, 11|Rabbinin nimetini minnet ve şükranla anlat.
+165|2|ح ذ ر|حَذِرَ|Sakınmak, çekinmek, uyarı|وَيُحَذِّرُكُمُ اللّٰهُ نَفْسَهُ|Âl-i İmrân, 28|Allah sizi kendisinden (azabından) sakındırır.
+166|2|ح ر ب|حَارَبَ|Savaşmak, harp, mihrap|فَأْذَنُوا بِحَرْبٍ مِنَ اللّٰهِ وَرَسُولِهِ|Bakara, 279|Allah'a ve Resûlü'ne karşı savaş açıldığını bilin.
+167|2|ح ر ث|حَرَثَ|Ekin ekmek, tarla, kazanç|نِسَآؤُكُمْ حَرْثٌ لَكُمْ|Bakara, 223|Eşleriniz sizin için bir tarladır.
+168|2|ح ر ص|حَرَصَ|Çok istemek, düşkün olmak, hırs|حَرِيصٌ عَلَيْكُمْ بِالْمُؤْمِنِينَ رَؤُوفٌ رَحِيمٌ|Tevbe, 128|Size çok düşkündür, mü'minlere karşı şefkatli ve merhametlidir.
+169|2|ح ر م|حَرَّمَ|Haram kılmak, yasaklamak, kutsal|وَأَحَلَّ اللّٰهُ الْبَيْعَ وَحَرَّمَ الرِّبٰوا|Bakara, 275|Allah alışverişi helal, faizi haram kıldı.
+170|2|ح ز ب|حِزْبٌ|Grup, topluluk, taraf, fırka|أَلَآ إِنَّ حِزْبَ اللّٰهِ هُمُ الْمُفْلِحُونَ|Mücâdele, 22|Bilin ki Allah'ın taraftarları kurtuluşa erenlerdir.
+171|2|ح ز ن|حَزِنَ|Üzülmek, kederlenmek, hüzün|لَا تَحْزَنْ إِنَّ اللّٰهَ مَعَنَا|Tevbe, 40|Üzülme, şüphesiz Allah bizimle beraberdir.
+172|2|ح س د|حَسَدَ|Kıskanmak, haset etmek|وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ|Felak, 5|Kıskandığı vakit kıskancın şerrinden...
+173|2|ح ش ر|حَشَرَ|Toplamak, haşretmek, bir araya getirmek|وَاتَّقُوا اللّٰهَ الَّذِي إِلَيْهِ تُحْشَرُونَ|Mâide, 96|Huzurunda toplanacağınız Allah'tan sakının.
+174|2|ح ض ر|حَضَرَ|Hazır bulunmak, gelmek|وَأُحْضِرَتِ الْأَنْفُسُ الشُّحَّ|Nisâ, 128|Nefisler kıskançlığa ve cimriliğe hazır kılınmıştır.
+175|2|ح ط م|حُطَامٌ|Kırıp dökmek, çerçöp, cehennem (Hutame)|كَلَّا لَيُنْبَذَنَّ فِي الْحُطَمَةِ|Hümeze, 4|Hayır! Andolsun ki o Hutame'ye atılacaktır.
+176|2|ح ك م|حَكِيمٌ|Sağlam kılmak, hakim, hakem|وَإِنْ خِفْتُمْ شِقَاقَ بَيْنِهِمَا فَابْعَثُوا حَكَمًا|Nisâ, 35|Aralarının açılmasından korkarsanız bir hakem gönderin.
+177|2|ح ل ف|حَلَفَ|Yemin etmek, ant içmek|يَحْلِفُونَ بِاللّٰهِ لَكُمْ لِيُرْضُوكُمْ|Tevbe, 62|Sizi razı etmek için Allah'a yemin ederler.
+178|2|ح ل ل|حَلَّ|Helal olmak, çözmek, konaklamak|يَآ أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا|Bakara, 168|Ey insanlar, yeryüzündeki helal ve temiz şeylerden yiyin.
+179|2|ح م ل|حَمَلَ|Taşımak, yüklenmek, hamile kalmak|رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًا|Bakara, 286|Rabbimiz, bize ağır yük yükleme.
+180|2|خ ب ث|خَبُثَ|Pis ve kötü olmak, murdar|قُلْ لَا يَسْتَوِي الْخَبِيثُ وَالطَّيِّبُ|Mâide, 100|De ki: Pis ile temiz bir olmaz.
+181|2|خ ب ر|خَبِيرٌ|Haberdar olmak, iç yüzünü bilen, haber|وَاللّٰهُ بِمَا تَعْمَلُونَ خَبِيرٌ|Bakara, 234|Allah yaptıklarınızdan hakkıyla haberdardır.
+182|2|خ ت م|خَتَمَ|Mühürlemek, son vermek, sonuncu|خَتَمَ اللّٰهُ عَلٰى قُلُوبِهِمْ|Bakara, 7|Allah onların kalplerini mühürlemiştir.
+183|2|خ د ع|خَادَعَ|Aldatmak, hile yapmak|يُخَادِعُونَ اللّٰهَ وَالَّذِينَ آمَنُوا|Bakara, 9|Allah'ı ve iman edenleri aldatmaya çalışırlar.
+184|2|خ ز ن|خَزَآئِنُ|Hazine, depo, korumak, bekçi|وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ وَخَزَآئِنُ اللّٰهِ|En'âm, 50|Allah'ın hazineleri yanımdadır demiyorum.
+185|2|خ ش ع|خَشَعَ|Saygıyla boyun eğmek, huşû duymak|الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ|Mü'minûn, 2|Onlar ki namazlarında huşû içindedirler.
+186|2|خ ش ي|خَشِيَ|Saygıyla korkmak, ürpermek|إِنَّمَا يَخْشَى اللّٰهَ مِنْ عِبَادِهِ الْعُلَمٰؤُا|Fâtır, 28|Kulları içinden ancak âlimler Allah'tan hakkıyla korkar.
+187|2|خ ص م|خَصِمَ|Düşmanlık etmek, tartışmak, davacı|وَهُوَ أَلَدُّ الْخِصَامِ|Bakara, 204|O, düşmanların en azılısıdır.
+188|2|خ ط أ|أَخْطَأَ|Hata yapmak, yanılmak, günah|رَبَّنَا لَا تُؤَاخِذْنَآ إِنْ نَسِينَآ أَوْ أَخْطَأْنَا|Bakara, 286|Rabbimiz, unutursak veya yanılırsak bizi sorumlu tutma.
+189|2|خ ف ف|خَفَّ|Hafif gelmek, hafifletmek, acele etmek|يُرِيدُ اللّٰهُ أَنْ يُخَفِّفَ عَنْكُمْ|Nisâ, 28|Allah yükünüzü hafifletmek ister.
+190|2|خ ف ي|خَفِيَ|Gizli kalmak, saklamak, gizlice|إِنَّ اللّٰهَ لَا يَخْفٰى عَلَيْهِ شَيْءٌ فِي الْأَرْضِ|Âl-i İmrân, 5|Yerde hiçbir şey Allah'a gizli kalmaz.
+191|2|خ ل د|خَلَدَ|Ebedi kalmak, sonsuzluk, ölümsüz|خَالِدِينَ فِيهَآ أَبَدًا|Beyyine, 8|Orada ebedi olarak kalıcıdırlar.
+192|2|خ ل ص|أَخْلَصَ|Samimi olmak, ihlas, arındırmak|وَمَآ أُمِرُوآ إِلَّا لِيَعْبُدُوا اللّٰهَ مُخْلِصِينَ لَهُ الدِّينَ|Beyyine, 5|Dini yalnız Allah'a has kılarak ibadet etmekle emrolundular.
+193|2|خ ل ف|خَلَفَ|Ardından gelmek, halife, muhalefet, sözden dönmek|إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً|Bakara, 30|Ben yeryüzünde bir halife yaratacağım.
+194|2|خ م ر|خَمْرٌ|İçki, şarap, örtmek, başörtüsü|إِنَّمَا الْخَمْرُ وَالْمَيْسِرُ رِجْسٌ|Mâide, 90|İçki ve kumar şeytan işi birer pisliktir.
+195|2|خ و ن|خَانَ|Hainlik etmek, emanete hıyanet etmek|لَا تَخُونُوا اللّٰهَ وَالرَّسُولَ وَتَخُونُوآ أَمَانَاتِكُمْ|Enfâl, 27|Allah'a, Resûlü'ne ve emanetlerinize ihanet etmeyin.
+196|2|خ ي ر|خَيْرٌ|Hayırlı, iyi, mal, seçmek|وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَ|Hac, 77|Hayır işleyin ki kurtuluşa eresiniz.
+197|2|د ب ر|دَبَّرَ|Tedbir almak, yönetmek, düşünmek (tedebbür)|أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ|Nisâ, 82|Kur'an'ı derinlemesine düşünmüyorlar mı?
+198|2|د ر ج|دَرَجَةٌ|Derece, basamak, aşama|وَرَفَعَ بَعْضَهُمْ دَرَجَاتٍ|Bakara, 253|Onlardan kimini derecelerle yükseltti.
+199|2|د ر س|دَرَسَ|Okumak, ders çalışmak, incelemek|وَبِمَا كُنْتُمْ تَدْرُسُونَ|Âl-i İmrân, 79|Okuyup incelemekte olduğunuz kitaba göre...
+200|2|د ر ي|دَرٰى|Bilmek, farkına varmak|وَمَآ أَدْرٰىكَ مَا لَيْلَةُ الْقَدْرِ|Kadr, 2|Kadir Gecesinin ne olduğunu sana ne bildirdi?
+201|2|د ف ع|دَفَعَ|Savmak, itmek, vermek, ödemek|وَلَوْلَا دَفْعُ اللّٰهِ النَّاسَ بَعْضَهُمْ بِبَعْضٍ|Bakara, 251|Allah insanların bir kısmını diğerleriyle savmasaydı...
+202|2|د ل ل|دَلَّ|Yol göstermek, delil, işaret etmek|مَا دَلَّهُمْ عَلٰى مَوْتِهِ إِلَّا دَآبَّةُ الْأَرْضِ|Sebe', 14|Onun öldüğünü ancak ağaç kurdu gösterdi.
+203|2|د م ر|دَمَّرَ|Yerle bir etmek, helak etmek|فَدَمَّرْنَاهُمْ تَدْمِيرًا|Furkân, 36|Onları yerle bir ettik.
+204|2|د ن و|دَنَا|Yaklaşmak, yakın, alçak, dünya|ثُمَّ دَنَا فَتَدَلّٰى|Necm, 8|Sonra yaklaştı ve sarktı.
+205|2|د ه ر|دَهْرٌ|Zaman, çağ, devir, asır|هَلْ أَتٰى عَلَى الْإِنْسَانِ حِينٌ مِنَ الدَّهْرِ|İnsân, 1|İnsanın üzerinden uzun bir zaman geçmedi mi?
+206|2|د و ر|دَارٌ|Ev, yurt, dönmek, dolaşmak|تِلْكَ الدَّارُ الْآخِرَةُ نَجْعَلُهَا لِلَّذِينَ لَا يُرِيدُونَ عُلُوًّا|Kasas, 83|İşte ahiret yurdu; onu yeryüzünde böbürlenmeyenlere veririz.
+207|2|د و م|دَامَ|Devam etmek, sürmek, daimi olmak|الَّذِينَ هُمْ عَلٰى صَلَاتِهِمْ دَآئِمُونَ|Meâric, 23|Onlar ki namazlarına devam ederler.
+208|2|د ي ن|دِينٌ|Din, hesap, borç, karşılık, boyun eğmek|إِنَّ الدِّينَ عِنْدَ اللّٰهِ الْإِسْلَامُ|Âl-i İmrân, 19|Şüphesiz Allah katında din İslam'dır.
+209|2|ذ ب ح|ذَبَحَ|Kesmek, boğazlamak, kurban|إِنَّ اللّٰهَ يَأْمُرُكُمْ أَنْ تَذْبَحُوا بَقَرَةً|Bakara, 67|Allah size bir sığır kesmenizi emrediyor.
+210|2|ذ ر أ|ذَرَأَ|Yaratmak, çoğaltıp yaymak|وَلَقَدْ ذَرَأْنَا لِجَهَنَّمَ كَثِيرًا مِنَ الْجِنِّ وَالْإِنْسِ|A'râf, 179|Cinlerden ve insanlardan birçoğunu cehennem için yarattık.
+211|2|ذ ر ر|ذَرَّةٌ|Zerre, en küçük parça, karınca|فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ|Zilzâl, 7|Kim zerre ağırlığınca bir hayır işlerse onu görür.
+212|2|ذ ر ي|ذُرِّيَّةٌ|Soy, nesil, zürriyet, evlat|رَبِّ اجْعَلْنِي مُقِيمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِي|İbrâhîm, 40|Rabbim, beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle.
+213|2|ذ ل ل|ذَلَّ|Alçalmak, zelil olmak, boyun eğmek|وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ|İsrâ, 24|Onlara merhametle tevazu kanadını indir.
+214|2|ذ ن ب|ذَنْبٌ|Günah, suç, kusur|رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا|Âl-i İmrân, 193|Rabbimiz, günahlarımızı bağışla.
+215|2|ذ ه ب|ذَهَبَ|Gitmek, gidermek, altın|ذَهَبَ اللّٰهُ بِنُورِهِمْ|Bakara, 17|Allah onların ışığını giderdi.
+216|2|ذ و ق|ذَاقَ|Tatmak, denemek, azabı çekmek|ذُقْ إِنَّكَ أَنْتَ الْعَزِيزُ الْكَرِيمُ|Duhân, 49|Tat bakalım! Hani sen kendince çok güçlü ve şerefliydin.
+217|2|ر ب ح|رَبِحَ|Kâr etmek, kazanç sağlamak|فَمَا رَبِحَتْ تِجَارَتُهُمْ|Bakara, 16|Onların ticaretleri kâr getirmedi.
+218|2|ر ب ص|تَرَبَّصَ|Beklemek, gözetlemek|قُلْ تَرَبَّصُوا فَإِنِّي مَعَكُمْ مِنَ الْمُتَرَبِّصِينَ|Tûr, 31|De ki: Bekleyin, ben de sizinle beraber bekleyenlerdenim.
+219|2|ر ب ط|رَبَطَ|Bağlamak, pekiştirmek, nöbet tutmak|وَرَبَطْنَا عَلٰى قُلُوبِهِمْ إِذْ قَامُوا|Kehf, 14|Kıyam ettiklerinde onların kalplerini pekiştirdik.
+220|2|ر ب و|رَبَا|Artmak, büyümek, faiz (riba), tepe|يَمْحَقُ اللّٰهُ الرِّبٰوا وَيُرْبِي الصَّدَقَاتِ|Bakara, 276|Allah faizi mahveder, sadakaları ise bereketlendirip artırır.
+221|2|ر ت ل|رَتَّلَ|Ağır ağır ve tane tane okumak (tertil)|وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا|Müzzemmil, 4|Kur'an'ı ağır ağır, tane tane oku.
+222|2|ر ج ز|رِجْزٌ|Pislik, azap, put|وَالرُّجْزَ فَاهْجُرْ|Müddessir, 5|Kötülükten ve putlardan uzak dur.
+223|2|ر ج ف|رَجَفَ|Sarsılmak, titremek, deprem|يَوْمَ تَرْجُفُ الرَّاجِفَةُ|Nâziât, 6|O gün sarsılan (yer) şiddetle sarsılır.
+224|2|ر ج ل|رَجُلٌ|Erkek, adam, ayak, yaya|وَعَلَى اللّٰهِ فَتَوَكَّلُوآ إِنْ كُنْتُمْ مُؤْمِنِينَ رِجَالًا|Nûr, 37|Öyle adamlar vardır ki ticaret onları Allah'ı anmaktan alıkoymaz.
+225|2|ر ج م|رَجَمَ|Taşlamak, kovmak, tahmin yürütmek|فَإِنَّهُ رَجِيمٌ|Hicr, 34|Çünkü o (şeytan) kovulmuştur.
+226|2|ر ج و|رَجَا|Ummak, ümit etmek, beklemek|فَمَنْ كَانَ يَرْجُوا لِقَآءَ رَبِّهِ فَلْيَعْمَلْ عَمَلًا صَالِحًا|Kehf, 110|Kim Rabbine kavuşmayı umuyorsa salih amel işlesin.
+227|2|ر ح ل|رِحْلَةٌ|Yolculuk etmek, göç etmek|رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ|Kureyş, 2|Kış ve yaz yolculuklarına...
+228|2|ر د د|رَدَّ|Geri çevirmek, reddetmek, karşılık vermek|وَلَئِنْ رُدِدْتُ إِلٰى رَبِّي|Kehf, 36|Eğer Rabbime döndürülürsem...
+229|2|ر د ف|رَدِفَ|Peşinden gelmek, takip etmek|تَتْبَعُهَا الرَّادِفَةُ|Nâziât, 7|Onu ikinci sarsıntı takip eder.
+230|2|ر ز ي|أَزْرٰى|Küçümsemek, hor görmek|تَزْدَرِي أَعْيُنُكُمْ|Hûd, 31|Gözlerinizin hor gördüğü kimseler...
+231|2|ر س خ|رَسَخَ|Kökleşmek, derinleşmek|وَالرَّاسِخُونَ فِي الْعِلْمِ يَقُولُونَ آمَنَّا بِهِ|Âl-i İmrân, 7|İlimde derinleşmiş olanlar: Ona iman ettik derler.
+232|2|ر س و|رَسَا|Sabit durmak, demir atmak, dağlar|وَالْجِبَالَ أَرْسٰىهَا|Nâziât, 32|Dağları da sağlamca yerleştirdi.
+233|2|ر ش د|رَشَدَ|Doğru yolu bulmak, olgunluk (rüşd)|وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ|Bakara, 186|Bana iman etsinler ki doğru yolu bulsunlar.
+234|2|ر ص د|رَصَدَ|Gözetlemek, pusu, beklemek|إِنَّ رَبَّكَ لَبِالْمِرْصَادِ|Fecr, 14|Şüphesiz Rabbin her an gözetlemededir.
+235|2|ر ض ع|أَرْضَعَ|Emzirmek, süt emmek|وَالْوَالِدَاتُ يُرْضِعْنَ أَوْلَادَهُنَّ|Bakara, 233|Anneler çocuklarını emzirirler.
+236|2|ر ع ب|رُعْبٌ|Korku, dehşet salmak|سَنُلْقِي فِي قُلُوبِ الَّذِينَ كَفَرُوا الرُّعْبَ|Âl-i İmrân, 151|İnkâr edenlerin kalplerine korku salacağız.
+237|2|ر ع د|رَعْدٌ|Gök gürültüsü|وَيُسَبِّحُ الرَّعْدُ بِحَمْدِهِ|Ra'd, 13|Gök gürültüsü O'nu hamd ile tesbih eder.
+238|2|ر ع ي|رَعٰى|Gütmek, gözetmek, riayet etmek|وَالَّذِينَ هُمْ لِأَمَانَاتِهِمْ وَعَهْدِهِمْ رَاعُونَ|Mü'minûn, 8|Onlar ki emanetlerine ve ahitlerine riayet ederler.
+239|2|ر غ ب|رَغِبَ|İstemek, rağbet etmek, yüz çevirmek|وَإِلٰى رَبِّكَ فَارْغَبْ|İnşirâh, 8|Ve yalnız Rabbine yönel (rağbet et).
+240|2|ر ف ث|رَفَثٌ|Çirkin söz, cinsel ilişki|فَلَا رَفَثَ وَلَا فُسُوقَ وَلَا جِدَالَ فِي الْحَجِّ|Bakara, 197|Hacda kötü söz, günah ve kavga yoktur.
+241|2|ر ف ع|رَفَعَ|Yükseltmek, kaldırmak|وَرَفَعْنَا لَكَ ذِكْرَكَ|İnşirâh, 4|Senin şanını ve zikrini yükselttik.
+242|2|ر ف ق|رَفِيقٌ|Arkadaş, yoldaş, yumuşaklık|وَحَسُنَ أُولٰئِكَ رَفِيقًا|Nisâ, 69|Onlar ne güzel arkadaştır!
+243|2|ر ق ب|رَقَبَ|Gözetlemek, boyun, köle azat etmek|فَكُّ رَقَبَةٍ|Beled, 13|O sarp yokuş, bir köleyi özgürlüğüne kavuşturmaktır.
+244|2|ر ق د|رُقُودٌ|Uyumak, uyku|وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ|Kehf, 18|Uykuda oldukları halde sen onları uyanık sanırsın.
+245|2|ر ك ب|رَكِبَ|Binmek, terkip etmek, kafile|وَالْخَيْلَ وَالْبِغَالَ وَالْحَمِيرَ لِتَرْكَبُوهَا|Nahl, 8|Binesiniz diye atları, katırları ve eşekleri yarattı.
+246|2|ر ك د|رَوَاكِدَ|Durgun kalmak, hareketsiz durmak|فَيَظْلَلْنَ رَوَاكِدَ عَلٰى ظَهْرِهِ|Şûrâ, 33|Gemiler denizin üstünde durakalır.
+247|2|ر ك ز|رِكْزٌ|Gizli ses, fısıltı|أَوْ تَسْمَعُ لَهُمْ رِكْزًا|Meryem, 98|Yahut onlardan en ufak bir ses işitiyor musun?
+248|2|ر ك س|أَرْكَسَ|Ters yüz etmek, geri döndürmek|وَاللّٰهُ أَرْكَسَهُمْ بِمَا كَسَبُوا|Nisâ, 88|Allah onları yaptıkları yüzünden eski hallerine döndürdü.
+249|2|ر ك ض|رَكَضَ|Koşmak, ayağını yere vurmak|اُرْكُضْ بِرِجْلِكَ هٰذَا مُغْتَسَلٌ بَارِدٌ|Sâd, 42|Ayağını yere vur! İşte yıkanacak soğuk su.
+250|2|ر ك ع|رَكَعَ|Rükû etmek, eğilmek|وَأَقِيمُوا الصَّلٰوةَ وَآتُوا الزَّكٰوةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ|Bakara, 43|Namazı kılın, zekâtı verin ve rükû edenlerle birlikte rükû edin.
+251|2|ر ك م|رُكَامٌ|Üst üste yığmak, küme|ثُمَّ يَجْعَلُهُ رُكَامًا|Nûr, 43|Sonra onu üst üste yığılmış bulut kümesi yapar.
+252|2|ر ك ن|رَكَنَ|Meyletmek, dayanmak, güvenmek|وَلَا تَرْكَنُوآ إِلَى الَّذِينَ ظَلَمُوا|Hûd, 113|Zulmedenlere en ufak bir meyil göstermeyin.
+253|2|ر م ح|رِمَاحٌ|Mızrak, süngü|تَنَالُهُ أَيْدِيكُمْ وَرِمَاحُكُمْ|Mâide, 94|Ellerinizin ve mızraklarınızın erişebileceği av...
+254|2|ر م د|رَمَادٌ|Kül|أَعْمَالُهُمْ كَرَمَادٍ اشْتَدَّتْ بِهِ الرِّيحُ|İbrâhîm, 18|Amelleri fırtınalı bir günde rüzgârın savurduğu kül gibidir.
+255|2|ر م ز|رَمْزٌ|İşaret etmek, remiz|أَلَّا تُكَلِّمَ النَّاسَ ثَلٰثَةَ أَيَّامٍ إِلَّا رَمْزًا|Âl-i İmrân, 41|İnsanlarla üç gün işaretleşme dışında konuşamaman...
+256|2|ر م ض|رَمَضَانُ|Ramazan ayı, şiddetli sıcak|شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ|Bakara, 185|Ramazan ayı ki insanlara rehber olan Kur'an onda indirilmiştir.
+257|2|ر م م|رَمِيمٌ|Çürümüş kemik, ufalanmış|مَنْ يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ|Yâsîn, 78|Çürümüş kemikleri kim diriltecek?
+258|2|ر م ي|رَمٰى|Atmak, ok atmak, iftira atmak|وَمَا رَمَيْتَ إِذْ رَمَيْتَ وَلٰكِنَّ اللّٰهَ رَمٰى|Enfâl, 17|Attığın zaman sen atmadın, fakat Allah attı.
+259|2|ر ه ب|رَهِبَ|Korkmak, çekinmek, rahip|وَيَدْعُونَنَا رَغَبًا وَرَهَبًا|Enbiyâ, 90|Umud ederek ve korkarak Bize dua ederlerdi.
+260|2|ر ه ط|رَهْطٌ|Topluluk, kabile, aile|وَلَوْلَا رَهْطُكَ لَرَجَمْنَاكَ|Hûd, 91|Eğer kabilen olmasaydı seni mutlaka taşlardık.
+261|2|ر ه ق|رَهَقَ|Kaplamak, zorluk çıkarmak, azgınlık|وَلَا يَرْهَقُ وُجُوهَهُمْ قَتَرٌ وَلَا ذِلَّةٌ|Yûnus, 26|Onların yüzlerini ne bir kara leke ne de bir zillet kaplar.
+262|2|ر ه ن|رَهْنٌ|Rehin vermek, bağlı olmak|كُلُّ نَفْسٍ بِمَا كَسَبَتْ رَهِينَةٌ|Müddessir, 38|Her nefis kazandığına karşılık bir rehindir.
+263|2|ر و ح|رُوحٌ|Ruh, rüzgâr, rahmet, rahatlık|قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي|İsrâ, 85|De ki: Ruh, Rabbimin emrindendir.
+264|2|ر و د|أَرَادَ|İstemek, dilemek, irade etmek|يُرِيدُ اللّٰهُ بِكُمُ الْيُسْرَ|Bakara, 185|Allah sizin için kolaylık ister.
+265|2|ر و غ|رَاغَ|Gizlice yönelmek, sıvışmak|فَرَاغَ إِلٰى أَهْلِهِ فَجَآءَ بِعِجْلٍ سَمِينٍ|Zâriyât, 26|Hemen gizlice ailesinin yanına gitti ve semiz bir buzağı getirdi.
+266|2|ر ي ب|رَيْبٌ|Şüphe, kuşku, tereddüt|ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ|Bakara, 2|Bu kitapta hiçbir şüphe yoktur.
+267|2|ر ي ش|رِيشٌ|Kuş tüyü, süslü elbise|وَلِبَاسًا وَرِيشًا وَلِبَاسُ التَّقْوٰى ذٰلِكَ خَيْرٌ|A'râf, 26|Size giysi ve süs elbisesi indirdik; takva elbisesi ise daha hayırlıdır.
+268|2|ر ي ع|رِيعٌ|Yüksek yer, tepe|أَتَبْنُونَ بِكُلِّ رِيعٍ آيَةً تَعْبَثُونَ|Şuarâ, 128|Siz her yüksek tepeye eğlence olsun diye bir anıt mı dikersiniz?
+269|2|ر ي ن|رَانَ|Pas bağlamak, kalbi örtmek|كَلَّا بَلْ رَانَ عَلٰى قُلُوبِهِمْ مَا كَانُوا يَكْسِبُونَ|Mutaffifîn, 14|Hayır! Kazandıkları günahlar kalplerini paslandırmıştır.
+270|2|ز ب د|زَبَدٌ|Köpük, tortu|فَأَمَّا الزَّبَدُ فَيَذْهَبُ جُفَآءً|Ra'd, 17|Köpük ise kuruyup yok olur gider.
+271|2|ز ب ر|زَبُورٌ|Kitap, Zebur, parça, yazmak|وَآتَيْنَا دَاوُدَ زَبُورًا|Nisâ, 163|Davud'a da Zebur'u verdik.
+272|2|ز ج ج|زُجَاجَةٌ|Cam, kandil fanusu|الْمِصْبَاحُ فِي زُجَاجَةٍ|Nûr, 35|Kandil bir cam fanus içindedir.
+273|2|ز ج ر|زَجْرٌ|Azarlamak, men etmek, şiddetle sürmek|فَإِنَّمَا هِيَ زَجْرَةٌ وَاحِدَةٌ|Sâffât, 19|O sadece tek bir korkunç sesten ibarettir.
+274|2|ز ح ز ح|زُحْزِحَ|Uzaklaştırılmak, kurtulmak|فَمَنْ زُحْزِحَ عَنِ النَّارِ وَأُدْخِلَ الْجَنَّةَ فَقَدْ فَازَ|Âl-i İmrân, 185|Kim ateşten uzaklaştırılır ve cennete konursa kurtulmuştur.
+275|2|ز ح ف|زَحْفٌ|Savaşmak için ilerlemek, ordu|إِذَا لَقِيتُمُ الَّذِينَ كَفَرُوا زَحْفًا|Enfâl, 15|İnkâr edenlerle savaş düzeninde karşılaştığınız zaman...
+276|2|ز خ ر ف|زُخْرُفٌ|Altın, süs, yaldız|أَوْ يَكُونَ لَكَ بَيْتٌ مِنْ زُخْرُفٍ|İsrâ, 93|Yahut altından bir evin olmalı...
+277|2|ز ر ع|زَرَعَ|Ekin ekmek, bitirmek, ziraat|أَأَنْتُمْ تَزْرَعُونَهُ أَمْ نَحْنُ الزَّارِعُونَ|Vâkıa, 64|Onu bitiren siz misiniz, yoksa Biz miyiz?
+278|2|ز ر ق|زُرْقٌ|Gök gözlü, morarmış|وَنَحْشُرُ الْمُجْرِمِينَ يَوْمَئِذٍ زُرْقًا|Tâhâ, 102|O gün suçluları gözleri göğermiş olarak haşrederiz.
+279|2|ز ع م|زَعَمَ|Sanmak, iddia etmek, kefil|زَعَمَ الَّذِينَ كَفَرُوآ أَنْ لَنْ يُبْعَثُوا|Tegâbün, 7|İnkâr edenler asla diriltilmeyeceklerini iddia ettiler.
+280|2|ز ف ر|زَفِيرٌ|İnilti, derin soluk, uğultu|لَهُمْ فِيهَا زَفِيرٌ وَشَهِيقٌ|Hûd, 106|Onların orada bir inleyiş ve hıçkırıkları vardır.
+281|2|ز ق م|زَقُّومٌ|Zakkum ağacı|إِنَّ شَجَرَتَ الزَّقُّومِ ۝ طَعَامُ الْأَثِيمِ|Duhân, 43-44|Şüphesiz zakkum ağacı günahkârın yemeğidir.
+282|2|ز ل ز ل|زَلْزَلَ|Sarsmak, deprem|إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا|Zilzâl, 1|Yer kendi sarsıntısıyla sarsıldığı zaman...
+283|3|ز ل ف|أَزْلَفَ|Yaklaştırmak, gecenin ilk saatleri|وَأُزْلِفَتِ الْجَنَّةُ لِلْمُتَّقِينَ|Şuarâ, 90|Cennet de muttakilere yaklaştırılmıştır.
+284|3|ز ل ق|زَلَقٌ|Kaygan yer, kaydırmak|فَتُصْبِحَ صَعِيدًا زَلَقًا|Kehf, 40|Böylece kupkuru ve kaygan bir toprak haline gelir.
+285|3|ز ل ل|زَلَّ|Ayağı kaymak, hata yapmak|فَإِنْ زَلَلْتُمْ مِنْ بَعْدِ مَا جَآءَتْكُمُ الْبَيِّنَاتُ|Bakara, 209|Size apaçık deliller geldikten sonra ayağınız kayarsa...
+286|3|ز م ر|زُمَرٌ|Bölükler, gruplar|وَسِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَرًا|Zümer, 73|Rablerinden sakınanlar bölükler halinde cennete sevk edilir.
+287|3|ز م ل|مُزَّمِّلٌ|Örtüsüne bürünen|يَآ أَيُّهَا الْمُزَّمِّلُ|Müzzemmil, 1|Ey örtüsüne bürünen!
+288|3|ز ن م|زَنِيمٌ|Kötülükle damgalı, soysuz|عُتُلٍّ بَعْدَ ذٰلِكَ زَنِيمٍ|Kalem, 13|Kaba ve üstelik soysuz kimseye uyma.
+289|3|ز ن ي|زَنٰى|Zina etmek|وَلَا تَقْرَبُوا الزِّنٰى إِنَّهُ كَانَ فَاحِشَةً|İsrâ, 32|Zinaya yaklaşmayın, çünkü o bir hayasızlıktır.
+290|3|ز ه د|زَاهِدٌ|Değer vermemek, yüz çevirmek, zühd|وَكَانُوا فِيهِ مِنَ الزَّاهِدِينَ|Yûsuf, 20|Ona (Yusuf'a) fazla değer vermemişlerdi.
+291|3|ز ه ر|زَهْرَةٌ|Çiçek, dünya süsü|زَهْرَةَ الْحَيٰوةِ الدُّنْيَا لِنَفْتِنَهُمْ فِيهِ|Tâhâ, 131|Kendilerini sınamak için verdiğimiz dünya hayatının süsü...
+292|3|ز ه ق|زَهَقَ|Yok olmak, canı çıkmak, batıl silinmek|وَزَهَقَ الْبَاطِلُ إِنَّ الْبَاطِلَ كَانَ زَهُوقًا|İsrâ, 81|Batıl yıkılıp gitti; zaten batıl yok olmaya mahkûmdur.
+293|3|ز و ج|زَوْجٌ|Eş, çift, sınıf, evlendirmek|وَمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ|Zâriyât, 49|Her şeyden iki çift yarattık.
+294|3|ز و د|تَزَوَّدَ|Azık edinmek|وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوٰى|Bakara, 197|Azık edinin; şüphesiz azığın en hayırlısı takvadır.
+295|3|ز و ر|زُورٌ|Yalan, asılsız söz, ziyaret etmek|فَاجْتَنِبُوا الرِّجْسَ مِنَ الْأَوْثَانِ وَاجْتَنِبُوا قَوْلَ الزُّورِ|Hac, 30|Putlardan ve yalan sözden kaçının.
+296|3|ز و ل|زَالَ|Ayrılmak, yok olmak, zeval bulmak|إِنَّ اللّٰهَ يُمْسِكُ السَّمٰوَاتِ وَالْأَرْضَ أَنْ تَزُولَا|Fâtır, 41|Allah gökleri ve yeri zeval bulmaktan (yok olmaktan) tutar.
+297|3|ز ي ت|زَيْتٌ|Zeytin, zeytinyağı|وَالتِّينِ وَالزَّيْتُونِ|Tîn, 1|İncire ve zeytine andolsun.
+298|3|ز ي د|زَادَ|Artmak, artırmak, ziyade|وَقُلْ رَبِّ زِدْنِي عِلْمًا|Tâhâ, 114|Ve de ki: Rabbim, ilmimi artır!
+299|3|ز ي غ|زَاغَ|Eğrilmek, haktan sapmak, kaymak|رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا|Âl-i İmrân, 8|Rabbimiz, bizi doğru yola ilettikten sonra kalplerimizi eğriltme.
+300|3|ز ي ل|زَيَّلَ|Ayırmak, birbirinden uzaklaştırmak|فَزَيَّلْنَا بَيْنَهُمْ|Yûnus, 28|Onların aralarını ayırdık.
+301|3|ز ي ن|زَيَّنَ|Süslemek, bezemek, güzel göstermek|وَلٰكِنَّ اللّٰهَ حَبَّبَ إِلَيْكُمُ الْإِيمَانَ وَزَيَّنَهُ فِي قُلُوبِكُمْ|Hucurât, 7|Allah size imanı sevdirdi ve onu kalplerinizde süsledi.
+302|3|س أ م|سَئِمَ|Bıkmak, usanmak|لَا يَسْأَمُ الْإِنْسَانُ مِنْ دُعَآءِ الْخَيْرِ|Fussilet, 49|İnsan hayır istemekten hiç usanmaz.
+303|3|س ب ت|سَبْتٌ|Cumartesi, dinlenmek|وَيَوْمَ لَا يَسْبِتُونَ لَا تَأْتِيهِمْ|A'râf, 163|Cumartesi yasağına uymadıkları gün balıklar gelmezdi.
+304|3|س ب ع|سَبْعٌ|Yedi, yırtıcı hayvan|وَلَقَدْ آتَيْنَاكَ سَبْعًا مِنَ الْمَثَانِي|Hicr, 87|Sana tekrarlanan yedi ayeti (Fatiha'yı) verdik.
+305|3|س ب غ|أَسْبَغَ|Bolca vermek, tamamlamak, geniş zırh|وَأَسْبَغَ عَلَيْكُمْ نِعَمَهُ ظَاهِرَةً وَبَاطِنَةً|Lokmân, 20|Açık ve gizli nimetlerini üzerinize bolca yaydı.
+306|3|س ب ق|سَبَقَ|Öne geçmek, yarışmak, önceden geçmek|فَاسْتَبِقُوا الْخَيْرَاتِ|Bakara, 148|Öyleyse hayırlarda yarışın!
+307|3|س ت ر|سِتْرٌ|Örtü, perde, gizlemek|لَمْ نَجْعَلْ لَهُمْ مِنْ دُونِهَا سِتْرًا|Kehf, 90|Onlara güneşten korunacak bir örtü yapmamıştık.
+308|3|س ج ن|سِجْنٌ|Zindan, hapis, siccin|قَالَ رَبِّ السِّجْنُ أَحَبُّ إِلَيَّ|Yûsuf, 33|Yusuf: Rabbim, zindan bana daha sevimlidir dedi.
+309|3|س ح ب|سَحَابٌ|Bulut, sürüklemek|وَهُوَ الَّذِي يُنْشِئُ السَّحَابَ الثِّقَالَ|Ra'd, 12|Yağmur yüklü bulutları meydana getiren O'dur.
+310|3|س ح ت|سُحْتٌ|Haram kazanç, kökünü kazımak|أَكَّالُونَ لِلسُّحْتِ|Mâide, 42|Onlar çokça haram yiyicidirler.
+311|3|س ح ر|سِحْرٌ|Sihir, büyü, seher vakti|وَبِالْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ|Zâriyât, 18|Seher vakitlerinde de bağışlanma dilerlerdi.
+312|3|س ح ق|سُحْقٌ|Uzaklık, helak, ezmek|فَسُحْقًا لِأَصْحَابِ السَّعِيرِ|Mülk, 11|Kahrolsun o çılgın ateşin halkı!
+313|3|س خ ر|سَخَّرَ|Emre amade kılmak, alay etmek|وَسَخَّرَ لَكُمُ اللَّيْلَ وَالنَّهَارَ|Nahl, 12|Geceyi ve gündüzü sizin hizmetinize verdi.
+314|3|س خ ط|سَخِطَ|Öfkelenmek, gazaplanmak, hoşnut olmamak|ذٰلِكَ بِأَنَّهُمُ اتَّبَعُوا مَآ أَسْخَطَ اللّٰهَ|Muhammed, 28|Çünkü onlar Allah'ı öfkelendiren şeylerin ardına düştüler.
+315|3|س د د|سَدًّا|Set, engel, doğru söz söylemek|وَقُولُوا قَوْلًا سَدِيدًا|Ahzâb, 70|Dosdoğru söz söyleyin.
+316|3|س د ر|سِدْرَةٌ|Arabistan kirazı ağacı (Sidre)|عِنْدَ سِدْرَةِ الْمُنْتَهٰى|Necm, 14|Sidretü'l-Müntehâ'nın yanında...
+317|3|س ر ب|سَرَابٌ|Serap, yol, sürü|فَكَانَتْ سَرَابًا|Nebe', 20|Dağlar yürütülüp bir serap haline gelir.
+318|3|س ر ج|سِرَاجٌ|Kandil, lamba, güneş|وَجَعَلَ فِيهَا سِرَاجًا وَقَمَرًا مُنِيرًا|Furkân, 61|Gökte bir kandil (güneş) ve aydınlatıcı bir ay yarattı.
+319|3|س ر ح|سَرَّحَ|Salıvermek, boşamak, otlatmak|أَوْ سَرِّحُوهُنَّ بِمَعْرُوفٍ|Bakara, 231|Ya da onları güzellikle serbest bırakın.
+320|3|س ر د|سَرْدٌ|Zırh örmek, ölçülü yapmak|وَقَدِّرْ فِي السَّرْدِ|Sebe', 11|Zırh halkalarını ölçülü ve sağlam ör.
+321|3|س ر ر|سِرٌّ|Sır, gizlemek, sevinç, taht|يَعْلَمُ السِّرَّ وَأَخْفٰى|Tâhâ, 7|O, gizliyi de gizlinin gizlisini de bilir.
+322|3|س ر ع|سَارَعَ|Acele etmek, koşmak, yarışmak|وَسَارِعُوآ إِلٰى مَغْفِرَةٍ مِنْ رَبِّكُمْ|Âl-i İmrân, 133|Rabbinizin bağışlamasına koşun!
+323|3|س ر ف|أَسْرَفَ|İsraf etmek, haddi aşmak|وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوآ|A'râf, 31|Yiyin, için fakat israf etmeyin.
+324|3|س ر ق|سَرَقَ|Çalmak, hırsızlık yapmak|وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوآ أَيْدِيَهُمَا|Mâide, 38|Hırsızlık eden erkek ve kadının...
+325|3|س ر ي|أَسْرٰى|Gece yürümek, yürütmek|سُبْحَانَ الَّذِي أَسْرٰى بِعَبْدِهِ لَيْلًا|İsrâ, 1|Kulunu bir gece yürüten Allah münezzehtir.
+326|3|س ط ح|سُطِحَتْ|Yayılıp döşenmek, düzeltmek|وَإِلَى الْأَرْضِ كَيْفَ سُطِحَتْ|Gâşiye, 20|Ve yeryüzüne bakmazlar mı, nasıl yayılıp döşenmiş!
+327|3|س ط ر|سَطَرَ|Satır, yazmak, efsaneler|ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ|Kalem, 1|Nûn. Kaleme ve yazdıklarına andolsun.
+328|3|س ع د|سَعِدَ|Mutlu olmak, bahtiyar (said)|فَمِنْهُمْ شَقِيٌّ وَسَعِيدٌ|Hûd, 105|Onlardan kimi bedbaht, kimi bahtiyardır.
+329|3|س ع ر|سَعِيرٌ|Alevli ateş, tutuşturmak|وَكُنَّا نُكَذِّبُ بِالسَّاعَةِ وَأَعْتَدْنَا لِمَنْ كَذَّبَ بِالسَّاعَةِ سَعِيرًا|Furkân, 11|Kıyameti yalanlayanlara alevli bir ateş hazırladık.
+330|3|س ع ي|سَعٰى|Çalışmak, çabalamak, koşmak|وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعٰى|Necm, 39|İnsan için ancak çalıştığının karşılığı vardır.
+331|3|س ف ح|سَفَحَ|Kan dökmek, akıtmak|أَوْ دَمًا مَسْفُوحًا|En'âm, 145|Yahut akıtılmış kan...
+332|3|س ف ر|سَفَرٌ|Yolculuk, kitap, yazıcı melekler|بِأَيْدِي سَفَرَةٍ ۝ كِرَامٍ بَرَرَةٍ|Abese, 15-16|Değerli ve itaatkâr yazıcı meleklerin ellerindedir.
+333|3|س ف ع|لَنَسْفَعًا|Perçeminden tutup yakalamak|لَنَسْفَعًا بِالنَّاصِيَةِ|Alak, 15|Andolsun onu perçeminden yakalarız.
+334|3|س ف ك|سَفَكَ|Kan dökmek|وَيَسْفِكُ الدِّمَآءَ|Bakara, 30|Orada bozgunculuk yapıp kan dökecek birini mi yaratacaksın?
+335|3|س ف ل|سَافِلٌ|Aşağı, alçak, en aşağı|ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ|Tîn, 5|Sonra onu aşağıların en aşağısına çevirdik.
+336|3|س ف ن|سَفِينَةٌ|Gemi|فَأَنْجَيْنَاهُ وَأَصْحَابَ السَّفِينَةِ|Ankebût, 15|Onu ve gemidekileri kurtardık.
+337|3|س ف ه|سَفِيهٌ|Akılsız, beyinsiz, sefih|وَلَا تُؤْتُوا السُّفَهَآءَ أَمْوَالَكُمُ|Nisâ, 5|Mallarınızı akılsızlara vermeyin.
+338|3|س ق ر|سَقَرُ|Cehennem (Sakar)|مَا سَلَكَكُمْ فِي سَقَرَ|Müddessir, 42|Sizi şu yakıcı ateşe (Sakar'a) ne soktu?
+339|3|س ق ط|سَقَطَ|Düşmek, yaprak düşmesi|وَمَا تَسْقُطُ مِنْ وَرَقَةٍ إِلَّا يَعْلَمُهَا|En'âm, 59|O'nun bilgisi dışında bir yaprak dahi düşmez.
+340|3|س ق ف|سَقْفٌ|Tavan, çatı|وَجَعَلْنَا السَّمَآءَ سَقْفًا مَحْفُوظًا|Enbiyâ, 32|Gökyüzünü korunmuş bir tavan kıldık.
+341|3|س ق م|سَقِيمٌ|Hasta, rahatsız|فَقَالَ إِنِّي سَقِيمٌ|Sâffât, 89|Ben hastayım dedi.
+342|3|س ق ي|سَقٰى|Su vermek, sulamak, içirmek|وَسَقٰىهُمْ رَبُّهُمْ شَرَابًا طَهُورًا|İnsân, 21|Rableri onlara tertemiz bir içecek içirmiştir.
+343|3|س ك ب|مَسْكُوبٌ|Dökülen, çağlayan su|وَمَآءٍ مَسْكُوبٍ|Vâkıa, 31|Çağlayarak akan sular içinde...
+344|3|س ك ت|سَكَتَ|Susmak, öfkesi dinmek|وَلَمَّا سَكَتَ عَنْ مُوسَى الْغَضَبُ|A'râf, 154|Musa'nın öfkesi dinince...
+345|3|س ك ر|سَكْرَةٌ|Sarhoşluk, ölüm sarhoşluğu|وَجَآءَتْ سَكْرَةُ الْمَوْتِ بِالْحَقِّ|Kâf, 19|Ölüm sarhoşluğu gerçekle birlikte gelir.
+346|3|س ك ن|سَكَنَ|Oturmak, sakinleşmek, huzur, yoksul (miskin)|لِتَسْكُنُوآ إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً|Rûm, 21|Kendileriyle huzur bulasınız diye eşler yarattı.
+347|3|س ل ب|يَسْلُبْ|Kapıp almak|وَإِنْ يَسْلُبْهُمُ الذُّبَابُ شَيْـًٔا|Hac, 73|Sinek onlardan bir şey kapıp kaçsa...
+348|3|س ل ح|أَسْلِحَةٌ|Silah|وَلْيَأْخُذُوا أَسْلِحَتَهُمْ|Nisâ, 102|Silahlarını da yanlarına alsınlar.
+349|3|س ل خ|نَسْلَخُ|Soyup çıkarmak, sıyırmak|وَآيَةٌ لَهُمُ اللَّيْلُ نَسْلَخُ مِنْهُ النَّهَارَ|Yâsîn, 37|Gece de onlar için bir delildir; gündüzü ondan soyup çıkarırız.
+350|3|س ل س ل|سِلْسِلَةٌ|Zincir, Selsebil pınarı|عَيْنًا فِيهَا تُسَمّٰى سَلْسَبِيلًا|İnsân, 18|Orada Selsebil adı verilen bir pınar vardır.
+351|3|س ل ط|سُلْطَانٌ|Güç, yetki, delil, saltanat|إِنْ عِنْدَكُمْ مِنْ سُلْطَانٍ بِهٰذَا|Yûnus, 68|Bu hususta yanınızda hiçbir delil yoktur.
+352|3|س ل ف|سَلَفَ|Geçmişte kalmak, önceden geçmek|عَفَا اللّٰهُ عَمَّا سَلَفَ|Mâide, 95|Allah geçmişte olanları affetmiştir.
+353|3|س ل ق|سَلَقَ|Sivri dille incitmek|سَلَقُوكُمْ بِأَلْسِنَةٍ حِدَادٍ|Ahzâb, 19|Sivri dilleriyle sizi incitirler.
+354|3|س ل ك|سَلَكَ|Yola girmek, yürümek, sokmak|فَاسْلُكِي سُبُلَ رَبِّكِ ذُلُلًا|Nahl, 69|Rabbinin kolaylaştırdığı yollara gir.
+355|3|س م د|سَامِدُونَ|Gaflet içinde eğlenmek|وَأَنْتُمْ سَامِدُونَ|Necm, 61|Ve siz gaflet içinde eğlenip duruyorsunuz.
+356|3|س م ر|سَامِرًا|Gece sohbeti yapmak|سَامِرًا تَهْجُرُونَ|Mü'minûn, 67|Gece toplantılarında hezeyanlar savurarak...
+357|3|س م ك|سَمْكٌ|Tavan, yükseltmek|رَفَعَ سَمْكَهَا فَسَوّٰىهَا|Nâziât, 28|Onun tavanını yükseltti ve düzene koydu.
+358|3|س م ن|سَمِينٌ|Semiz, besili|فَجَآءَ بِعِجْلٍ سَمِينٍ|Zâriyât, 26|Semiz bir buzağı getirdi.
+359|3|س ن ب ل|سُنْبُلَةٌ|Başak|كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ|Bakara, 261|Yedi başak bitiren bir tane gibidir.
+360|3|س ن د|مُسَنَّدَةٌ|Dayanmış kütük|كَأَنَّهُمْ خُشُبٌ مُسَنَّدَةٌ|Münâfikûn, 4|Sanki onlar duvara dayandırılmış kütükler gibidir.
+361|3|س ن ن|سُنَّةٌ|Yol, kanun, sünnet, diş, yaş|فَلَنْ تَجِدَ لِسُنَّتِ اللّٰهِ تَبْدِيلًا|Fâtır, 43|Allah'ın sünnetinde (kanununda) asla bir değişme bulamazsın.
+362|3|س ن ه|سَنَةٌ|Yıl, sene, uyuklama (sine)|لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ|Bakara, 255|O'nu ne bir uyuklama tutar ne de uyku.
+363|3|س ه ر|سَاهِرَةٌ|Uyanık olmak, yeryüzü meydanı|فَإِذَا هُمْ بِالسَّاهِرَةِ|Nâziât, 14|Bir de bakarsın onlar mahşer meydanındadırlar.
+364|3|س ه م|سَاهَمَ|Kura çekmek, pay|فَسَاهَمَ فَكَانَ مِنَ الْمُدْحَضِينَ|Sâffât, 141|Kura çekti ve kaybedenlerden oldu.
+365|3|س ه و|سَاهُونَ|Gafil olmak, namazı ciddiye almamak|الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ|Mâûn, 5|Onlar ki namazlarından gafildirler.
+366|3|س و أ|سَآءَ|Kötü olmak, kötülük, günah|فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ وَسَيِّئَةً|Zilzâl, 8|Kim zerre kadar kötülük işlerse onu görür.
+367|3|س و ح|سَاحَةٌ|Avlu, meydan|فَإِذَا نَزَلَ بِسَاحَتِهِمْ|Sâffât, 177|Azap onların meydanına indiğinde...
+368|3|س و د|أَسْوَدُ|Siyah, efendi, seyyid|وَسَيِّدًا وَحَصُورًا وَنَبِيًّا مِنَ الصَّالِحِينَ|Âl-i İmrân, 39|Efendi, iffetli ve salihlerden bir peygamber...
+369|3|س و ر|سُورَةٌ|Sure, bilezik, duvar|فَأْتُوا بِسُورَةٍ مِنْ مِثْلِهِ|Bakara, 23|Haydi onun benzeri bir sure getirin.
+370|3|س و ط|سَوْطٌ|Kamçı, azap kırbacı|فَصَبَّ عَلَيْهِمْ رَبُّكَ سَوْطَ عَذَابٍ|Fecr, 13|Rabbin onların üzerine azap kamçısı yağdırdı.
+371|3|س و ع|سَاعَةٌ|Saat, kıyamet vakti, an|إِنَّ السَّاعَةَ آتِيَةٌ أَكَادُ أُخْفِيهَا|Tâhâ, 15|Kıyamet saati mutlaka gelecektir.
+372|3|س و غ|سَآئِغٌ|Boğazdan kolay geçen, tatlı|لَبَنًا خَالِصًا سَآئِغًا لِلشَّارِبِينَ|Nahl, 66|İçenlerin boğazından kolayca geçen halis süt...
+373|3|س و ف|سَوْفَ|Yakında, ileride (gelecek zaman)|وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضٰى|Duhâ, 5|Rabbin sana verecek ve sen razı olacaksın.
+374|3|س و ق|سَاقَ|Sevk etmek, sürmek, bacak, çarşı|وَالْتَفَّتِ السَّاقُ بِالسَّاقِ|Kıyâme, 29|Bacak bacağa dolaştığı zaman...
+375|3|س و ل|سَوَّلَ|Süslü göstermek, aldatmak|قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنْفُسُكُمْ أَمْرًا|Yûsuf, 18|Nefisleriniz size bu işi süslü gösterdi dedi.
+376|3|س و م|سِيمَا|Alamet, nişan, damga, otlatmak|سِيمَاهُمْ فِي وُجُوهِهِمْ مِنْ أَثَرِ السُّجُودِ|Fetih, 29|Alametleri yüzlerindeki secde izidir.
+377|3|س و ي|سَوّٰى|Düzene koymak, eşit olmak, istiva|فَإِذَا سَوَّيْتُهُ وَنَفَخْتُ فِيهِ مِنْ رُوحِي|Hicr, 29|Onu düzenleyip içine ruhumdan üflediğim zaman...
+378|3|س ي ب|سَآئِبَةٌ|Salıverilmiş deve (Saibe)|مَا جَعَلَ اللّٰهُ مِنْ بَحِيرَةٍ وَلَا سَآئِبَةٍ|Mâide, 103|Allah ne Bahîre ne de Sâibe diye bir şey meşru kılmamıştır.
+379|3|س ي ح|سَآئِحُونَ|Gezen, oruç tutan, seyahat eden|التَّآئِبُونَ الْعَابِدُونَ الْحَامِدُونَ السَّآئِحُونَ|Tevbe, 112|Tövbe edenler, ibadet edenler, hamd edenler, oruç tutanlar...
+380|3|س ي ر|سَارَ|Yürümek, hareket etmek, yolculuk|قُلْ سِيرُوا فِي الْأَرْضِ فَانْظُرُوا|En'âm, 11|De ki: Yeryüzünde gezip dolaşın da bakın.
+381|3|س ي ط ر|مُصَيْطِرٌ|Zorba, baskıcı, hâkim|لَسْتَ عَلَيْهِمْ بِمُصَيْطِرٍ|Gâşiye, 22|Sen onların üzerinde bir zorba değilsin.
+382|3|س ي ل|سَالَ|Akmak, sel|فَسَالَتْ أَوْدِيَةٌ بِقَدَرِهَا|Ra'd, 17|Vadiler kendi ölçülerince sel olup akar.
+383|3|ش أ م|مَشْأَمَةٌ|Sol taraf, uğursuzluk|فَأَصْحَابُ الْمَشْأَمَةِ مَآ أَصْحَابُ الْمَشْأَمَةِ|Vâkıa, 9|Solun adamları (amel defteri solundan verilenler)!
+384|3|ش أ ن|شَأْنٌ|İş, durum, hal|كُلَّ يَوْمٍ هُوَ فِي شَأْنٍ|Rahmân, 29|O, her an yaratma ve yönetme halindedir.
+385|3|ش ب ه|تَشَابَهَ|Benzemek, müteşabih, şüpheli|وَأُتُوا بِهِ مُتَشَابِهًا|Bakara, 25|Onlara (cennet rızıkları) birbirine benzer şekilde sunulur.
+386|3|ش ت ت|شَتّٰى|Dağınık, farklı, çeşit çeşit|إِنَّ سَعْيَكُمْ لَشَتّٰى|Leyl, 4|Şüphesiz sizin çabanız çeşit çeşittir.
+387|3|ش ت و|شِتَآءٌ|Kış mevsimi|رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ|Kureyş, 2|Kış ve yaz yolculuklarına...
+388|3|ش ج ر|شَجَرَةٌ|Ağaç, anlaşmazlık çıkması|وَلَا تَقْرَبَا هٰذِهِ الشَّجَرَةَ|Bakara, 35|Şu ağaca yaklaşmayın.
+389|3|ش ح ح|شُحٌّ|Cimrilik, tamah, kıskançlık|وَمَنْ يُوقَ شُحَّ نَفْسِهِ فَأُولٰئِكَ هُمُ الْمُفْلِحُونَ|Haşr, 9|Kim nefsinin cimriliğinden korunursa işte kurtulanlar onlardır.
+390|3|ش ح م|شُحُومٌ|İç yağı|حَرَّمْنَا عَلَيْهِمْ شُحُومَهُمَا|En'âm, 146|Onlara sığır ve koyunun iç yağlarını haram kıldık.
+391|3|ش ح ن|مَشْحُونٌ|Dolu, yüklü gemi|فِي الْفُلْكِ الْمَشْحُونِ|Yâsîn, 41|Dolu gemide taşımamız...
+392|3|ش خ ص|تَشْخَصُ|Gözlerin dikilip kalması|تَشْخَصُ فِيهِ الْأَبْصَارُ|İbrâhîm, 42|Gözlerin dehşetten dikilip kalacağı güne kadar...
+393|3|ش د د|شَدِيدٌ|Şiddetli, çetin, sağlamlaştırmak|إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ|Bürûc, 12|Şüphesiz Rabbinin yakalaması çok şiddetlidir.
+394|3|ش ر ب|شَرِبَ|İçmek, içecek|وَكُلُوا وَاشْرَبُوا حَتّٰى يَتَبَيَّنَ لَكُمُ الْخَيْطُ الْأَبْيَضُ|Bakara, 187|Fecrin beyaz ipliği ayırt edilinceye kadar yiyin, için.
+395|3|ش ر ح|شَرَحَ|Açmak, genişletmek, ferahlatmak|أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ|İnşirâh, 1|Senin göğsünü açıp genişletmedik mi?
+396|3|ش ر د|شَرِّدْ|Dağıtmak, ürkütmek|فَشَرِّدْ بِهِمْ مَنْ خَلْفَهُمْ|Enfâl, 57|Onlarla arkalarındakileri dağıt.
+397|3|ش ر ر|شَرٌّ|Kötülük, şer, kıvılcım|قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ|Felak, 1-2|De ki: Yarattıklarının şerrinden sabahın Rabbine sığınırım.
+398|3|ش ر ط|أَشْرَاطٌ|Alamet, şart|فَقَدْ جَآءَ أَشْرَاطُهَا|Muhammed, 18|Onun (kıyametin) alametleri gelmiştir.
+399|3|ش ر ع|شَرَعَ|Kanun koymak, şeriat, yol|ثُمَّ جَعَلْنَاكَ عَلٰى شَرِيعَةٍ مِنَ الْأَمْرِ|Câsiye, 18|Sonra seni din konusunda bir şeriat (yol) üzere kıldık.
+400|3|ش ر ق|أَشْرَقَ|Doğmak, aydınlanmak, doğu|وَأَشْرَقَتِ الْأَرْضُ بِنُورِ رَبِّهَا|Zümer, 69|Yeryüzü Rabbinin nuruyla aydınlanır.
+401|3|ش ر ي|اِشْتَرٰى|Satın almak, satmak|فَلْيُقَاتِلْ فِي سَبِيلِ اللّٰهِ الَّذِينَ يَشْرُونَ الْحَيٰوةَ الدُّنْيَا|Nisâ, 74|Dünya hayatını ahiret karşılığında satanlar...
+402|3|ش ط أ|شَطْأَهُ|Filiz, kıyı, kenar|كَزَرْعٍ أَخْرَجَ شَطْأَهُ فَآزَرَهُ|Fetih, 29|Filizini çıkarmış, onu güçlendirmiş ekin gibidir.
+403|3|ش ط ر|شَطْرَ|Taraf, yön|فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ|Bakara, 144|Yüzünü Mescid-i Haram tarafına çevir.
+404|3|ش ط ط|شَطَطٌ|Aşırılık, haktan uzak söz|لَقَدْ قُلْنَآ إِذًا شَطَطًا|Kehf, 14|O takdirde saçma ve aşırı bir söz söylemiş oluruz.
+405|3|ش ط ن|شَيْطَانٌ|Şeytan, uzaklaşmak|إِنَّ الشَّيْطَانَ لَكُمْ عَدُوٌّ فَاتَّخِذُوهُ عَدُوًّا|Fâtır, 6|Şüphesiz şeytan sizin düşmanınızdır, siz de onu düşman edinin.
+406|3|ش ع ب|شُعُوبٌ|Milletler, kabileler, kollar|وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوا|Hucurât, 13|Tanışasınız diye sizi milletlere ve kabilelere ayırdık.
+407|3|ش ع ر|شَعَرَ|Farkına varmak, hissetmek, şiir, şiar|وَمَا يَشْعُرُونَ أَيَّانَ يُبْعَثُونَ|Nahl, 21|Ne zaman diriltileceklerinin farkına bile varmazlar.
+408|3|ش ع ل|اِشْتَعَلَ|Tutuşmak, parlamak, ağarmak|وَاشْتَعَلَ الرَّأْسُ شَيْبًا|Meryem, 4|Başım ihtiyarlık aleviyle tutuştu (saçlarım ağardı).
+409|3|ش غ ف|شَغَفَ|Kalbinin derinliğine işlemek, tutku|قَدْ شَغَفَهَا حُبًّا|Yûsuf, 30|Yusuf'un sevgisi onun kalbine işlemiş.
+410|3|ش غ ل|شُغُلٌ|Meşguliyet, iş|إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ فَاكِهُونَ|Yâsîn, 55|Cennetlikler o gün nimetler içinde meşguldürler.
+411|3|ش ف ع|شَفَعَ|Şefaat etmek, aracılık, çift|وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ|Bakara, 48|Hiçbir kimseden şefaat kabul edilmez.
+412|3|ش ف ق|أَشْفَقَ|Korkup titremek, şefkat duymak, kızıllık|فَلَآ أُقْسِمُ بِالشَّفَقِ|İnşikâk, 16|Akşam kızıllığına (şafağa) yemin ederim.
+413|3|ش ف ه|شَفَتَيْنِ|Dudak|وَلِسَانًا وَشَفَتَيْنِ|Beled, 9|Ona bir dil ve iki dudak vermedik mi?
+414|3|ش ف ي|شَفٰى|Şifa vermek, iyileştirmek|وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ|Şuarâ, 80|Hastalandığım zaman bana şifa veren O'dur.
+415|3|ش ق ق|شَقَّ|Yarmak, ayrılık, zorluk|اِقْتَرَبَتِ السَّاعَةُ وَانْشَقَّ الْقَمَرُ|Kamer, 1|Kıyamet yaklaştı ve ay yarıldı.
+416|3|ش ق ي|شَقِيَ|Bedbaht olmak, sıkıntı çekmek|مَآ أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقٰى|Tâhâ, 2|Kur'an'ı sana sıkıntı çekesin diye indirmedik.
+417|3|ش ك س|مُتَشَاكِسُونَ|Geçimsiz, huysuz|رَجُلًا فِيهِ شُرَكَآءُ مُتَشَاكِسُونَ|Zümer, 29|Birbiriyle çekişen ortakların sahip olduğu bir adam...
+418|3|ش ك ك|شَكٌّ|Şüphe, tereddüt|أَفِي اللّٰهِ شَكٌّ فَاطِرِ السَّمٰوَاتِ وَالْأَرْضِ|İbrâhîm, 10|Gökleri ve yeri yaratan Allah hakkında şüphe mi var?
+419|3|ش ك ل|شَاكِلَةٌ|Tabiat, karakter, benzer|قُلْ كُلٌّ يَعْمَلُ عَلٰى شَاكِلَتِهِ|İsrâ, 84|De ki: Herkes kendi mizacına göre iş yapar.
+420|3|ش ك و|شَكَا|Şikâyet etmek, arz etmek, kandil oyuğu (mişkat)|إِنَّمَآ أَشْكُوا بَثِّي وَحُزْنِي إِلَى اللّٰهِ|Yûsuf, 86|Ben kederimi ve hüznümü yalnız Allah'a arz ederim.
+421|3|ش م ت|تُشْمِتْ|Düşmanı sevindirmek|فَلَا تُشْمِتْ بِيَ الْأَعْدَآءَ|A'râf, 150|Düşmanları bana güldürme!
+422|3|ش م خ|شَامِخَاتٌ|Yüksek, yüce dağlar|وَجَعَلْنَا فِيهَا رَوَاسِيَ شَامِخَاتٍ|Mürselât, 27|Orada yüksek ve sabit dağlar yarattık.
+423|3|ش م ز|اِشْمَأَزَّتْ|Nefretle ürpermek, tiksinmek|اِشْمَأَزَّتْ قُلُوبُ الَّذِينَ لَا يُؤْمِنُونَ بِالْآخِرَةِ|Zümer, 45|Ahirete inanmayanların kalpleri nefretle ürperir.
+424|3|ش م س|شَمْسٌ|Güneş|وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا|Yâsîn, 38|Güneş de kendisi için belirlenen yörüngede akar gider.
+425|3|ش م ل|شِمَالٌ|Sol taraf, kapsamak|وَأَصْحَابُ الشِّمَالِ مَآ أَصْحَابُ الشِّمَالِ|Vâkıa, 41|Solun adamları (ne bedbahttırlar)!
+426|3|ش ن أ|شَنَآنٌ|Kin, nefret, düşmanlık|وَلَا يَجْرِمَنَّكُمْ شَنَآنُ قَوْمٍ عَلٰى أَلَّا تَعْدِلُوا|Mâide, 8|Bir topluluğa olan kininiz sizi adaletsizliğe sevk etmesin.
+427|3|ش ه ب|شِهَابٌ|Ateş parçası, kıvılcım, yıldız|فَأَتْبَعَهُ شِهَابٌ ثَاقِبٌ|Sâffât, 10|Onu delip geçen bir alev topu takip eder.
+428|3|ش ه ر|شَهْرٌ|Ay (takvim ayı), meşhur etmek|لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ|Kadr, 3|Kadir Gecesi bin aydan daha hayırlıdır.
+429|3|ش ه ق|شَهِيقٌ|Hıçkırık, iç çekme, anırma|لَهُمْ فِيهَا زَفِيرٌ وَشَهِيقٌ|Hûd, 106|Orada inilti ve hıçkırıkları vardır.
+430|3|ش ه و|شَهْوَةٌ|Arzu, istek, şehvet|زُيِّنَ لِلنَّاسِ حُبُّ الشَّهَوَاتِ|Âl-i İmrân, 14|İnsanlara nefsani arzulara düşkünlük süslü gösterildi.
+431|3|ش و ر|شَاوَرَ|Danışmak, istişare, şûra|وَشَاوِرْهُمْ فِي الْأَمْرِ|Âl-i İmrân, 159|İş konusunda onlarla istişare et.
+432|3|ش و ظ|شُوَاظٌ|Dumansız ateş alevi|يُرْسَلُ عَلَيْكُمَا شُوَاظٌ مِنْ نَارٍ|Rahmân, 35|Üzerinize dumansız bir ateş alevi gönderilir.
+433|3|ش و ك|شَوْكَةٌ|Diken, silah, güç|وَتَوَدُّونَ أَنَّ غَيْرَ ذَاتِ الشَّوْكَةِ تَكُونُ لَكُمْ|Enfâl, 7|Silahsız (güçsüz) kervanın sizin olmasını arzu ediyordunuz.
+434|3|ش و ي|يَشْوِي|Kavurmak, kızartmak|بِمَآءٍ كَالْمُهْلِ يَشْوِي الْوُجُوهَ|Kehf, 29|Erimiş maden gibi yüzleri kavuran bir su...
+435|3|ش ي ب|شَيْبٌ|Saç ağarması, ihtiyarlık|يَوْمًا يَجْعَلُ الْوِلْدَانَ شِيبًا|Müzzemmil, 17|Çocukları ihtiyarlatacak o günden nasıl korunursunuz?
+436|3|ش ي خ|شَيْخٌ|Yaşlı, ihtiyar|وَأَبُونَا شَيْخٌ كَبِيرٌ|Kasas, 23|Babamız da çok yaşlı bir ihtiyardır.
+437|3|ش ي د|مَشِيدٌ|Sağlam yapılmış, kireçle sıvanmış|وَقَصْرٍ مَشِيدٍ|Hac, 45|Nice sağlam ve görkemli köşkler...
+438|3|ش ي ع|شِيعَةٌ|Taraftar, grup, yayılmak|إِنَّ الَّذِينَ يُحِبُّونَ أَنْ تَشِيعَ الْفَاحِشَةُ|Nûr, 19|Hayasızlığın yayılmasını arzu edenler...
+439|3|ص ب أ|صَابِئُونَ|Sâbiîler|وَالنَّصَارٰى وَالصَّابِئِينَ|Bakara, 62|Hristiyanlar ve Sâbiîlerden...
+440|3|ص ب ب|صَبَّ|Dökmek, yağdırmak|أَنَّا صَبَبْنَا الْمَآءَ صَبًّا|Abese, 25|Biz yağmuru bol bol yağdırdık.
+441|3|ص ب ح|صُبْحٌ|Sabah, aydınlık, olmak|وَالصُّبْحِ إِذَا تَنَفَّسَ|Tekvîr, 18|Ağarmaya başladığı an sabaha andolsun.
+442|3|ص ب غ|صِبْغَةٌ|Boya, din, fıtrat|صِبْغَةَ اللّٰهِ وَمَنْ أَحْسَنُ مِنَ اللّٰهِ صِبْغَةً|Bakara, 138|Allah'ın boyası (dini)! Allah'ın boyasından daha güzel kim boya vurabilir?
+443|3|ص ب و|أَصْبُ|Meyletmek, çocukluk|وَإِلَّا تَصْرِفْ عَنِّي كَيْدَهُنَّ أَصْبُ إِلَيْهِنَّ|Yûsuf, 33|Tuzaklarını benden çevirmezsen onlara meylederim.
+444|3|ص ح ب|صَاحِبٌ|Arkadaş, dost, sahip|إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللّٰهَ مَعَنَا|Tevbe, 40|Arkadaşına: Üzülme, Allah bizimle beraberdir diyordu.
+445|3|ص ح ف|صُحُفٌ|Sayfalar, kitaplar|صُحُفِ إِبْرَاهِيمَ وَمُوسٰى|A'lâ, 19|İbrahim'in ve Musa'nın sahifelerinde...
+446|3|ص خ خ|الصَّآخَّةُ|Kulakları sağır eden kıyamet sesi|فَإِذَا جَآءَتِ الصَّآخَّةُ|Abese, 33|Kulakları sağır eden o ses geldiği zaman...
+447|3|ص خ ر|صَخْرٌ|Kaya|الَّذِينَ جَابُوا الصَّخْرَ بِالْوَادِ|Fecr, 9|Vadide kayaları oyup yontan Semûd kavmi...
+448|3|ص د د|صَدَّ|Engellemek, yüz çevirmek|الَّذِينَ كَفَرُوا وَصَدُّوا عَنْ سَبِيلِ اللّٰهِ|Muhammed, 1|İnkâr edenler ve Allah yolundan alıkoyanlar...
+449|3|ص د ر|صَدْرٌ|Göğüs, sine, sadır, çıkmak|وَيَشْفِ صُدُورَ قَوْمٍ مُؤْمِنِينَ|Tevbe, 14|Mü'min bir topluluğun gönüllerine şifa versin.
+450|3|ص د ع|صَدَعَ|Açıkça ilan etmek, yarılmak|فَاصْدَعْ بِمَا تُؤْمَرُ|Hicr, 94|Sana emrolunanı açıkça tebliğ et!
+451|3|ص د ف|صَدَفَ|Yüz çevirmek, iki dağ arası|حَتّٰى إِذَا سَاوٰى بَيْنَ الصَّدَفَيْنِ|Kehf, 96|İki dağın arasını doldurup düzleyince...
+452|3|ص ر ح|صَرْحٌ|Köşk, saray, açık|قِيلَ لَهَا ادْخُلِي الصَّرْحَ|Neml, 44|Ona: Köşke gir denildi.
+453|3|ص ر خ|يَسْتَصْرِخُ|Feryat etmek, yardım istemek|مَآ أَنَا بِمُصْرِخِكُمْ وَمَآ أَنْتُمْ بِمُصْرِخِيَّ|İbrâhîm, 22|Ne ben sizi kurtarabilirim ne de siz beni kurtarabilirsiniz.
+454|3|ص ر ر|أَصَرَّ|Israr etmek, diretmek, soğuk rüzgâr|وَلَمْ يُصِرُّوا عَلٰى مَا فَعَلُوا وَهُمْ يَعْلَمُونَ|Âl-i İmrân, 135|Yaptıkları günahta bile bile ısrar etmezler.
+455|3|ص ر ع|صَرْعٰى|Yere serilmiş|فَتَرَى الْقَوْمَ فِيهَا صَرْعٰى|Hâkka, 7|O kavmi orada yere serilmiş görürdün.
+456|3|ص ر ف|صَرَفَ|Çevirmek, döndürmek, harcamak|سَأَصْرِفُ عَنْ آيَاتِيَ الَّذِينَ يَتَكَبَّرُونَ|A'râf, 146|Büyüklenenleri ayetlerimden çevireceğim.
+457|3|ص ر م|صَرَمَ|Kesmek, devşirmek, hasat etmek|لَيَصْرِمُنَّهَا مُصْبِحِينَ|Kalem, 17|Sabahleyin bahçenin ürünlerini mutlaka devşireceklerine yemin ettiler.
+458|3|ص ع د|صَعِدَ|Yükselmek, çıkmak, toprak|إِلَيْهِ يَصْعَدُ الْكَلِمُ الطَّيِّبُ|Fâtır, 10|Güzel sözler yalnız O'na yükselir.
+459|3|ص ع ر|تُصَعِّرْ|Kibirle yüz çevirmek|وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ|Lokmân, 18|İnsanlara kibirlenip yüzünü çevirme.
+460|3|ص ع ق|صَعِقَ|Bayılmak, yıldırım çarpması|فَصَعِقَ مَنْ فِي السَّمٰوَاتِ وَمَنْ فِي الْأَرْضِ|Zümer, 68|Göklerde ve yerde kim varsa bayılıp düşer.
+461|3|ص غ ر|صَغُرَ|Küçük olmak, küçülmek, zillet|وَقُلْ رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا|İsrâ, 24|Rabbim, küçüklüğümde beni yetiştirdikleri gibi onlara merhamet et.
+462|3|ص غ و|صَغَتْ|Meyletmek, eğilmek|فَقَدْ صَغَتْ قُلُوبُكُمَا|Tahrîm, 4|Kalpleriniz eğilmiş bulunuyor.
+463|3|ص ف ح|صَفَحَ|Aldırmamak, bağışlamak, yüz çevirmek|فَاصْفَحِ الصَّفْحَ الْجَمِيلَ|Hicr, 85|Onlara karşı güzel bir şekilde hoşgörülü davran.
+464|3|ص ف د|أَصْفَادٌ|Zincir, bukağı|مُقَرَّنِينَ فِي الْأَصْفَادِ|İbrâhîm, 49|Zincirlere vurulmuş olarak görürsün.
+465|3|ص ف ر|أَصْفَرُ|Sarı renk|إِنَّهَا بَقَرَةٌ صَفْرَآءُ فَاقِعٌ لَوْنُهَا|Bakara, 69|O, rengi parlak sarı bir sığırdır.
+466|3|ص ف ف|صَفٌّ|Saf, sıra dizilmek|يُقَاتِلُونَ فِي سَبِيلِهِ صَفًّا|Saff, 4|Allah yolunda saf bağlayarak savaşanları sever.
+467|3|ص ف ن|صَافِنَاتٌ|Bir ayağını tırnağı üstüne diken küheylan|إِذْ عُرِضَ عَلَيْهِ بِالْعَشِيِّ الصَّافِنَاتُ الْجِيَادُ|Sâd, 31|Akşamüstü kendisine safkan koşu atları sunulmuştu.
+468|3|ص ف و|اِصْطَفٰى|Seçmek, saf, süzme|إِنَّ اللّٰهَ اصْطَفٰى آدَمَ وَنُوحًا|Âl-i İmrân, 33|Allah Âdem'i ve Nuh'u seçti.
+469|3|ص ك ك|صَكَّتْ|Vurmak, elini yüzüne vurmak|فَأَقْبَلَتِ امْرَأَتُهُ فِي صَرَّةٍ فَصَكَّتْ وَجْهَهَا|Zâriyât, 29|Karısı çığlık atarak geldi ve elini yüzüne vurdu.
+470|3|ص ل ب|صَلَبَ|Çarmıha germek, bel kemiği|يَخْرُجُ مِنْ بَيْنِ الصُّلْبِ وَالتَّرَآئِبِ|Târık, 7|Bel kemiği ile göğüs kafesi arasından çıkar.
+471|3|ص ل ت|صَلَوَاتٌ|Havra, kilise|لَهُدِّمَتْ صَوَامِعُ وَبِيَعٌ وَصَلَوَاتٌ وَمَسَاجِدُ|Hac, 40|Manastırlar, kiliseler, havralar ve mescitler yıkılırdı.
+472|3|ص ل د|صَلْدٌ|Kaygan ve çıplak kaya|فَتَرَكَهُ صَلْدًا|Bakara, 264|Onu çıplak bir kaya halinde bırakır.
+473|3|ص ل ص ل|صَلْصَالٌ|Pişmiş çamur gibi kuru balçık|مِنْ صَلْصَالٍ كَالْفَخَّارِ|Rahmân, 14|Pişmiş çamur gibi kuru bir balçıktan yarattı.
+474|3|ص ل ي|صَلِيَ|Ateşe girmek, yanmak|سَيَصْلٰى نَارًا ذَاتَ لَهَبٍ|Tebbet, 3|Alevli bir ateşe girecektir.
+475|3|ص م ت|صَامِتُونَ|Susmak, sessiz kalmak|سَوَآءٌ عَلَيْكُمْ أَدَعَوْتُمُوهُمْ أَمْ أَنْتُمْ صَامِتُونَ|A'râf, 193|Onları çağırsanız da sussanız da sizin için birdir.
+476|3|ص م د|صَمَدٌ|Her şeyin kendisine muhtaç olduğu (Samed)|اَللّٰهُ الصَّمَدُ|İhlâs, 2|Allah Samed'dir (her şey O'na muhtaçtır).
+477|3|ص م ع|صَوَامِعُ|Manastırlar|لَهُدِّمَتْ صَوَامِعُ وَبِيَعٌ|Hac, 40|Manastırlar ve kiliseler yıkılırdı.
+478|3|ص م م|صَمَّ|Sağır olmak|صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ|Bakara, 18|Sağırdırlar, dilsizdirler, kördürler; artık dönmezler.
+479|3|ص ن ع|صَنَعَ|Yapmak, sanatla üretmek|صُنْعَ اللّٰهِ الَّذِي أَتْقَنَ كُلَّ شَيْءٍ|Neml, 88|Her şeyi sapasağlam yapan Allah'ın sanatı...
+480|3|ص ن م|أَصْنَامٌ|Putlar|أَتَتَّخِذُ أَصْنَامًا آلِهَةً|En'âm, 74|Putları ilahlar mı ediniyorsun?
+481|3|ص ن و|صِنْوَانٌ|Aynı kökten süren hurma ağaçları|صِنْوَانٌ وَغَيْرُ صِنْوَانٍ|Ra'd, 4|Aynı kökten ve ayrı köklerden hurmalıklar...
+482|3|ص ه ر|صِهْرٌ|Evlilik yoluyla akrabalık, eritmek|فَجَعَلَهُ نَسَبًا وَصِهْرًا|Furkân, 54|İnsanı nesep ve sıhriyet (evlilik) akrabası kıldı.
+483|3|ص و ب|أَصَابَ|İsabet etmek, başına gelmek, doğru|مَآ أَصَابَ مِنْ مُصِيبَةٍ إِلَّا بِإِذْنِ اللّٰهِ|Tegâbün, 11|Allah'ın izni olmaksızın hiçbir musibet başa gelmez.
+484|3|ص و ت|صَوْتٌ|Ses|وَاغْضُضْ مِنْ صَوْتِكَ|Lokmân, 19|Sesini alçalt.
+485|3|ص و ر|صَوَّرَ|Şekil vermek, tasvir etmek, Sûr|وَصَوَّرَكُمْ فَأَحْسَنَ صُوَرَكُمْ|Tegâbün, 3|Size şekil verdi ve şekillerinizi en güzel yaptı.
+486|3|ص و ع|صُوَاعٌ|Su tası, ölçek|نَفْقِدُ صُوَاعَ الْمَلِكِ|Yûsuf, 72|Hükümdarın su tasını kaybettik.
+487|3|ص و ف|أَصْوَافٌ|Yünler|وَمِنْ أَصْوَافِهَا وَأَوْبَارِهَا|Nahl, 80|Onların yünlerinden ve tüylerinden...
+488|3|ص و م|صَامَ|Oruç tutmak|وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ إِنْ كُنْتُمْ تَعْلَمُونَ|Bakara, 184|Eğer bilirseniz oruç tutmanız sizin için daha hayırlıdır.
+489|3|ص ي ح|صَيْحَةٌ|Korkunç ses, çığlık|إِنْ كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً|Yâsîn, 29|Sadece tek bir korkunç ses oldu.
+490|3|ص ي د|صَيْدٌ|Avlanmak, av|أُحِلَّ لَكُمْ صَيْدُ الْبَحْرِ وَطَعَامُهُ|Mâide, 96|Deniz avı ve onu yemek size helal kılındı.
+491|3|ص ي ر|صَارَ|Dönüşmek, varmak, son durak (masîr)|وَإِلَى اللّٰهِ الْمَصِيرُ|Âl-i İmrân, 28|Dönüş yalnız Allah'adır.
+492|3|ص ي ص|صَيَاصِي|Kaleler, hisarlar|وَأَنْزَلَ الَّذِينَ ظَاهَرُوهُمْ مِنْ صَيَاصِيهِمْ|Ahzâb, 26|Onlara yardım edenleri kalelerinden indirdi.
+493|3|ص ي ف|صَيْفٌ|Yaz mevsimi|رِحْلَةَ الشِّتَآءِ وَالصَّيْفِ|Kureyş, 2|Kış ve yaz yolculuklarına...
+494|3|ض أ ن|ضَأْنٌ|Koyun|مِنَ الضَّأْنِ اثْنَيْنِ وَمِنَ الْمَعْزِ اثْنَيْنِ|En'âm, 143|Koyundan iki, keçiden iki...
+495|3|ض ب ح|ضَبْحًا|Soluk soluğa koşmak|وَالْعَادِيَاتِ ضَبْحًا|Âdiyât, 1|Soluk soluğa koşan atlara andolsun.
+496|3|ض ج ع|مَضَاجِعُ|Yataklar, yan üstü yatmak|تَتَجَافٰى جُنُوبُهُمْ عَنِ الْمَضَاجِعِ|Secde, 16|Yanları yataklarından uzaklaşır (gece namaza kalkarlar).
+497|3|ض ح ك|ضَحِكَ|Gülmek, güldürmek|فَتَبَسَّمَ ضَاحِكًا مِنْ قَوْلِهَا|Neml, 19|Süleyman karıncanın sözüne gülümseyerek güldü.
+498|3|ض ح و|ضُحًى|Kuşluk vakti, güneş ışığı|وَالضُّحٰى ۝ وَاللَّيْلِ إِذَا سَجٰى|Duhâ, 1-2|Kuşluk vaktine ve karardığı zaman geceye andolsun.
+499|3|ض د د|ضِدٌّ|Zıt, karşıt, düşman|وَيَكُونُونَ عَلَيْهِمْ ضِدًّا|Meryem, 82|Onlara karşıt (düşman) olacaklardır.
+500|3|ض ر ب|ضَرَبَ|Vurmak, örnek vermek, yolculuğa çıkmak|أَلَمْ تَرَ كَيْفَ ضَرَبَ اللّٰهُ مَثَلًا كَلِمَةً طَيِّبَةً|İbrâhîm, 24|Allah'ın güzel bir sözü nasıl örnek verdiğini görmedin mi?
+501|3|ض ر ر|ضَرَّ|Zarar vermek, sıkıntı, zorunluluk|وَإِنْ يَمْسَسْكَ اللّٰهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ|En'âm, 17|Allah sana bir zarar dokundurursa onu O'ndan başka giderecek yoktur.
+502|3|ض ر ع|تَضَرَّعَ|Yalvarmak, boyun bükmek|اُدْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً|A'râf, 55|Rabbinize yalvararak ve gizlice dua edin.
+503|3|ض ر م|ضَرِيعٌ|Zehirli kuru diken (Darı')|لَيْسَ لَهُمْ طَعَامٌ إِلَّا مِنْ ضَرِيعٍ|Gâşiye, 6|Onlar için kuru dikenden başka yemek yoktur.
+504|3|ض ع ف|ضَعُفَ|Zayıf olmak, kat kat artırmak|وَخُلِقَ الْإِنْسَانُ ضَعِيفًا|Nisâ, 28|İnsan zayıf yaratılmıştır.
+505|3|ض غ ث|أَضْغَاثٌ|Karmaşık rüyalar, bir tutam ot|قَالُوآ أَضْغَاثُ أَحْلَامٍ|Yûsuf, 44|Bunlar karmaşık rüyalardır dediler.
+506|3|ض غ ن|أَضْغَانٌ|Kinler, gizli düşmanlıklar|أَنْ لَنْ يُخْرِجَ اللّٰهُ أَضْغَانَهُمْ|Muhammed, 29|Allah onların kinlerini ortaya çıkarmayacak mı sandılar?
+507|3|ض ف د ع|ضَفَادِعُ|Kurbağalar|فَأَرْسَلْنَا عَلَيْهِمُ الطُّوفَانَ وَالْجَرَادَ وَالْقُمَّلَ وَالضَّفَادِعَ|A'râf, 133|Üzerlerine tufan, çekirge, haşerat ve kurbağalar gönderdik.
+508|3|ض ل ع|مُضْلِعٌ|Saptırıcı (bakınız: ض ل ل köküyle ilişkili)|وَجَعَلُوا لِلّٰهِ أَنْدَادًا لِيُضِلُّوا عَنْ سَبِيلِهِ|Zümer, 8|Yolundan saptırmak için Allah'a eşler koştular.
+509|3|ض م ر|ضَامِرٌ|Zayıf ve çevik deve|وَعَلٰى كُلِّ ضَامِرٍ يَأْتِينَ مِنْ كُلِّ فَجٍّ عَمِيقٍ|Hac, 27|Uzak yollardan gelen yorgun develer üzerinde hacca gelirler.
+510|3|ض م م|اُضْمُمْ|Koynuna sokmak, birleştirmek|وَاضْمُمْ يَدَكَ إِلٰى جَنَاحِكَ|Tâhâ, 22|Elini koynuna sok (çıkar).
+511|3|ض ن ك|ضَنْكًا|Dar, sıkıntılı geçim|فَإِنَّ لَهُ مَعِيشَةً ضَنْكًا|Tâhâ, 124|Onun için dar ve sıkıntılı bir geçim vardır.
+512|3|ض ن ن|ضَنِينٌ|Cimri, kıskanan|وَمَا هُوَ عَلَى الْغَيْبِ بِضَنِينٍ|Tekvîr, 24|O, gayb (vahiy) konusunda cimri değildir.
+513|3|ض ه أ|يُضَاهِئُونَ|Benzemek, taklit etmek|يُضَاهِئُونَ قَوْلَ الَّذِينَ كَفَرُوا مِنْ قَبْلُ|Tevbe, 30|Daha önce inkâr edenlerin sözlerini taklit ediyorlar.
+514|3|ض ه ي|أَضْحٰى|Kuşluk vaktine girmek, açığa çıkmak|وَأَنَّكَ لَا تَظْمَأُ فِيهَا وَلَا تَضْحٰى|Tâhâ, 119|Orada ne susarsın ne de güneş sıcağında kalırsın.
+515|3|ض و أ|أَضَآءَ|Işık vermek, aydınlatmak|فَلَمَّآ أَضَآءَتْ مَا حَوْلَهُ|Bakara, 17|Ateş çevresini aydınlatınca...
+516|3|ض ي ر|ضَيْرٌ|Zarar, sakınca|قَالُوا لَا ضَيْرَ إِنَّآ إِلٰى رَبِّنَا مُنْقَلِبُونَ|Şuarâ, 50|Zararı yok, biz zaten Rabbimize döneceğiz dediler.
+517|3|ض ي ز|ضِيزٰى|Haksız, adaletsiz paylaşım|تِلْكَ إِذًا قِسْمَةٌ ضِيزٰى|Necm, 22|Öyleyse bu çok insafsız bir paylaşımdır.
+518|3|ض ي ع|أَضَاعَ|Zayi etmek, kaybetmek, boşa çıkarmak|إِنَّ اللّٰهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ|Tevbe, 120|Şüphesiz Allah iyilik edenlerin mükâfatını zayi etmez.
+519|3|ض ي ف|ضَيْفٌ|Misafir, konuk|هَلْ أَتٰىكَ حَدِيثُ ضَيْفِ إِبْرَاهِيمَ الْمُكْرَمِينَ|Zâriyât, 24|İbrahim'in ikrama mazhar olmuş misafirlerinin haberi sana geldi mi?
+520|3|ض ي ق|ضَاقَ|Daralmak, sıkılmak, dar|وَلَا تَكُ فِي ضَيْقٍ مِمَّا يَمْكُرُونَ|Nahl, 127|Kurdukları tuzaklardan dolayı sıkıntıya düşme.
+521|3|ط ب ع|طَبَعَ|Mühürlemek, damgalamak|وَنَطْبَعُ عَلٰى قُلُوبِهِمْ فَهُمْ لَا يَسْمَعُونَ|A'râf, 100|Kalplerini mühürleriz de artık işitmezler.
+522|3|ط ب ق|طَبَقٌ|Tabaka, kat kat, aşama|لَتَرْكَبُنَّ طَبَقًا عَنْ طَبَقٍ|İnşikâk, 19|Elbette halden hale, aşamadan aşamaya geçeceksiniz.
+523|3|ط ح ن|طَحْنٌ|Öğütmek, un haline getirmek (Bkz. د ح و / ط ح و)|وَالْأَرْضِ وَمَا طَحٰىهَا|Şems, 6|Yeryüzüne ve onu yayıp döşeyene andolsun.
+524|3|ط ر ح|اِطْرَحُوا|Atmak, bırakmak|اُقْتُلُوا يُوسُفَ أَوِ اطْرَحُوهُ أَرْضًا|Yûsuf, 9|Yusuf'u öldürün ya da uzak bir yere atın.
+525|3|ط ر د|طَرَدَ|Kovmak, uzaklaştırmak|وَلَا تَطْرُدِ الَّذِينَ يَدْعُونَ رَبَّهُمْ بِالْغَدٰوةِ وَالْعَشِيِّ|En'âm, 52|Sabah akşam Rablerine dua edenleri yanından kovma.
+526|3|ط ر ف|طَرْفٌ|Göz ucu, taraf, kenar|قَبْلَ أَنْ يَرْتَدَّ إِلَيْكَ طَرْفُكَ|Neml, 40|Gözünü açıp kapamadan önce onu sana getiririm.
+527|3|ط ر ق|طَرِيقٌ|Yol, gece gelen (Tarık)|يَهْدِي إِلَى الْحَقِّ وَإِلٰى طَرِيقٍ مُسْتَقِيمٍ|Ahkâf, 30|Hakka ve dosdoğru yola iletir.
+528|3|ط ر ي|طَرِيٌّ|Taze (et/balık)|تَأْكُلُونَ مِنْهُ لَحْمًا طَرِيًّا|Nahl, 14|Ondan taze et (balık) yiyesiniz diye denizi emrinize verdi.
+529|3|ط ع م|طَعِمَ|Yemek, tatmak, yemek yedirmek|وَيُطْعِمُونَ الطَّعَامَ عَلٰى حُبِّهِ مِسْكِينًا وَيَتِيمًا|İnsân, 8|Canları çektiği halde yemeği yoksula ve yetime yedirirler.
+530|3|ط ع ن|طَعَنَ|Dil uzatmak, kötülemek, mızraklamak|وَطَعَنُوا فِي دِينِكُمْ|Tevbe, 12|Dininize dil uzatırlarsa...
+531|3|ط غ و|طَغٰى|Azgınlık etmek, taşmak, tağut|فَأَمَّا مَنْ طَغٰى ۝ وَآثَرَ الْحَيٰوةَ الدُّنْيَا|Nâziât, 37-38|Kim azgınlık eder ve dünya hayatını tercih ederse...
+532|3|ط ف أ|أَطْفَأَ|Söndürmek|يُرِيدُونَ أَنْ يُطْفِئُوا نُورَ اللّٰهِ بِأَفْوَاهِهِمْ|Tevbe, 32|Allah'ın nurunu ağızlarıyla söndürmek isterler.
+533|3|ط ف ف|مُطَفِّفِينَ|Ölçü ve tartıda hile yapanlar|وَيْلٌ لِلْمُطَفِّفِينَ|Mutaffifîn, 1|Ölçü ve tartıda hile yapanların vay haline!
+534|3|ط ف ق|طَفِقَ|Başlamak, girişmek|وَطَفِقَا يَخْصِفَانِ عَلَيْهِمَا مِنْ وَرَقِ الْجَنَّةِ|A'râf, 22|Üzerlerini cennet yapraklarıyla örtmeye başladılar.
+535|3|ط ف ل|طِفْلٌ|Çocuk, bebek|ثُمَّ يُخْرِجُكُمْ طِفْلًا|Hac, 5|Sonra sizi bir bebek olarak çıkarır.
+536|3|ط ل ب|طَلَبَ|İstemek, aramak, talep etmek|يَطْلُبُهُ حَثِيثًا|A'râf, 54|Gece gündüzü durmadan kovalar.
+537|3|ط ل ح|طَلْحٌ|Muz ağacı (Talh)|وَطَلْحٍ مَنْضُودٍ|Vâkıa, 29|Salkımları sarkmış muz ağaçları altında...
+538|3|ط ل ع|طَلَعَ|Doğmak, yükselmek, muttali olmak|تَرَى الشَّمْسَ إِذَا طَلَعَتْ|Kehf, 17|Güneş doğduğunda onun mağaralarının sağına yöneldiğini görürsün.
+539|3|ط ل ق|طَلَّقَ|Boşamak, serbest bırakmak, gitmek|اَلطَّلَاقُ مَرَّتَانِ|Bakara, 229|Boşama iki defadır.
+540|3|ط م ث|يَطْمِثْ|Dokunmak, el sürmek|لَمْ يَطْمِثْهُنَّ إِنْسٌ قَبْلَهُمْ وَلَا جَآنٌّ|Rahmân, 56|Kendilerinden önce onlara ne bir insan ne de bir cin dokunmuştur.
+541|3|ط م س|طَمَسَ|Silmek, köreltmek|وَلَوْ نَشَآءُ لَطَمَسْنَا عَلٰى أَعْيُنِهِمْ|Yâsîn, 66|Dileseydik gözlerini silme kör ederdik.
+542|3|ط م ع|طَمِعَ|Ummak, şiddetle arzu etmek|وَالَّذِي أَطْمَعُ أَنْ يَغْفِرَ لِي خَطِيئَتِي يَوْمَ الدِّينِ|Şuarâ, 82|Hesap günü hatalarımı bağışlayacağını umduğum Rabbim...
+543|3|ط م ن|اِطْمَأَنَّ|Huzura kavuşmak, tatmin olmak|يَآ أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ|Fecr, 27|Ey huzura ermiş nefis!
+544|3|ط و د|طَوْدٌ|Büyük dağ|فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ|Şuarâ, 63|Denizin her bir parçası koca bir dağ gibi oldu.
+545|3|ط و ر|طُورٌ|Tûr dağı, hal, aşama|وَقَدْ خَلَقَكُمْ أَطْوَارًا|Nûh, 14|Oysa O sizi aşama aşama yaratmıştır.
+546|3|ط و ف|طَافَ|Tavaf etmek, dolaşmak, tufan|وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ|Hac, 29|O kadim Beyt'i (Kâbe'yi) tavaf etsinler.
+547|3|ط و ق|طَاقَةٌ|Güç yetirmek, boyna dolamak|رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ|Bakara, 286|Rabbimiz, bize gücümüzün yetmeyeceği şeyi yükleme.
+548|3|ط و ل|طَالَ|Uzamak, uzun olmak, güç, zenginlik|فَطَالَ عَلَيْهِمُ الْأَمَدُ فَقَسَتْ قُلُوبُهُمْ|Hadîd, 16|Üzerlerinden uzun zaman geçti de kalpleri katılaştı.
+549|3|ط و ي|طَوٰى|Dürmek, katlamak, Tuvâ vadisi|يَوْمَ نَطْوِي السَّمَآءَ كَطَيِّ السِّجِلِّ لِلْكُتُبِ|Enbiyâ, 104|Göğü kitap sayfalarını dürer gibi düreceğimiz gün...
+550|3|ط ي ب|طَابَ|Temiz ve hoş olmak, güzel|اَلْخَبِيثَاتُ لِلْخَبِيثِينَ وَالطَّيِّبَاتُ لِلطَّيِّبِينَ|Nûr, 26|Temiz kadınlar temiz erkeklere, temiz erkekler temiz kadınlara yaraşır.
+551|3|ط ي ر|طَارَ|Uçmak, kuş, uğursuzluk|وَمَا مِنْ دَآبَّةٍ فِي الْأَرْضِ وَلَا طَآئِرٍ يَطِيرُ بِجَنَاحَيْهِ|En'âm, 38|Yerde yürüyen hiçbir hayvan ve iki kanadıyla uçan hiçbir kuş yoktur ki...
+552|3|ط ي ن|طِينٌ|Çamur, balçık|إِنِّي خَالِقٌ بَشَرًا مِنْ طِينٍ|Sâd, 71|Ben çamurdan bir insan yaratacağım.
+553|3|ظ ع ن|ظَعْنٌ|Göç etmek, yolculuk|يَوْمَ ظَعْنِكُمْ وَيَوْمَ إِقَامَتِكُمْ|Nahl, 80|Göç gününüzde ve konaklama gününüzde...
+554|3|ظ ف ر|ظُفُرٌ|Tırnak, zafer vermek|وَعَلَى الَّذِينَ هَادُوا حَرَّمْنَا كُلَّ ذِي ظُفُرٍ|En'âm, 146|Yahudilere bütün tırnaklı hayvanları haram kıldık.
+555|3|ظ ل ل|ظِلٌّ|Gölge, gölgelendirmek, devam etmek|وَظَلَّلْنَا عَلَيْكُمُ الْغَمَامَ|Bakara, 57|Bulutu üzerinize gölgelik yaptık.
+556|3|ظ م أ|ظَمِئَ|Susamak, susuzluk|لَا يُصِيبُهُمْ ظَمَأٌ وَلَا نَصَبٌ|Tevbe, 120|Onlara Allah yolunda ne bir susuzluk ne de bir yorgunluk isabet eder.
+557|3|ظ ن ن|ظَنَّ|Zannetmek, sanmak, kesin bilmek|الَّذِينَ يَظُنُّونَ أَنَّهُمْ مُلَاقُوا رَبِّهِمْ|Bakara, 46|Onlar Rablerine kavuşacaklarını kesin olarak bilenlerdir.
+558|3|ظ ه ر|ظَهَرَ|Ortaya çıkmak, arka, sırt, yardım etmek|ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ|Rûm, 41|İnsanların elleriyle işledikleri yüzünden karada ve denizde fesat ortaya çıktı.
+559|3|ع ب ث|عَبَثًا|Boşuna, anlamsız, oyun|أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا|Mü'minûn, 115|Sizi boşuna yarattığımızı mı sandınız?
+560|3|ع ب ر|اِعْتَبِرُوا|İbret almak, geçmek, rüya tabir etmek|فَاعْتَبِرُوا يَآ أُولِي الْأَبْصَارِ|Haşr, 2|Ey akıl sahipleri, ibret alın!
+561|3|ع ب س|عَبَسَ|Yüzünü ekşitmek, somurtmak|عَبَسَ وَتَوَلّٰى ۝ أَنْ جَآءَهُ الْأَعْمٰى|Abese, 1-2|Yanına âmâ geldi diye yüzünü ekşitti ve döndü.
+562|3|ع ت ب|يُسْتَعْتَبُوا|Hoşnut etmek, özür dilemek|وَلَا هُمْ يُسْتَعْتَبُونَ|Nahl, 84|Onlardan özür dilemeleri de istenmez.
+563|3|ع ت د|أَعْتَدَ|Hazırlamak, hazır|وَأَعْتَدْنَا لِلْكَافِرِينَ عَذَابًا مُهِينًا|Nisâ, 37|İnkâr edenlere alçaltıcı bir azap hazırladık.
+564|3|ع ت ق|عَتِيقٌ|Eski, kadim, özgür (Beyt-i Atîk)|وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ|Hac, 29|O kadim evi (Kâbe'yi) tavaf etsinler.
+565|3|ع ت ل|عُتُلٌّ|Kaba, haşin, zorla sürüklemek|خُذُوهُ فَاعْتِلُوهُ إِلٰى سَوَآءِ الْجَحِيمِ|Duhân, 47|Tutun onu, cehennemin ortasına sürükleyin!
+`;
+
+    // Parse all 565 entries into structured objects
+    const ROOTS = RAW_565_DATA.trim().split('\n').map(line => {
+      const [idStr, secStr, root, word, tr, verse, ref, vtr] = line.split('|');
+      const cleanFirst = root.trim().charAt(0).replace(/[أإآٱ]/g, 'ا');
+      return {
+        id: Number(idStr),
+        sec: Number(secStr),
+        root: root.trim(),
+        firstLetter: cleanFirst,
+        word: word.trim(),
+        tr: tr.trim(),
+        verse: verse.trim(),
+        ref: ref.trim(),
+        vtr: vtr.trim()
+      };
+    });
+
+    const ARABIC_ALPHABET = [
+      'ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص',
+      'ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'
+    ];
+
+    let appState = {
+      section: 'all',
+      letter: 'all',
+      search: '',
+      recallMode: false,
+      showAll: false,
+      page: 1,
+      pageSize: 50,
+      learnedIds: new Set(JSON.parse(localStorage.getItem('ag_565_learned') || '[]')),
+      reviewIds: new Set(JSON.parse(localStorage.getItem('kuran_tekrar_listesi') || '[]')),
+      quizScore: { correct: 0, total: 0 }
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastNotice');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3200);
+    }
+
+    function normalizeArabic(text) {
+      if (!text) return '';
+      return text
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .toLowerCase();
+    }
+
+    // Highlight matching root letters inside the Arabic Quranic verse
+    function highlightVerseRoot(verse, rootStr) {
+      const letters = rootStr.replace(/\s+/g, '').split('').map(ch => {
+        if (ch === 'أ' || ch === 'إ' || ch === 'آ' || ch === 'ا') return '[أإآٱا]';
+        if (ch === 'ي' || ch === 'ى') return '[يى]';
+        if (ch === 'ه' || ch === 'ة') return '[هة]';
+        return ch;
+      });
+      if (letters.length < 2) return verse;
+      const diacritics = '[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]*';
+      const innerPattern = letters.join(diacritics + '[اويى]?');
+      const wordRegex = new RegExp(`([^\\s]*${innerPattern}[^\\s]*)`, 'u');
+      return verse.replace(wordRegex, '<span class="verse-highlight">$1</span>');
+    }
+
+    function saveProgress() {
+      localStorage.setItem('ag_565_learned', JSON.stringify([...appState.learnedIds]));
+      localStorage.setItem('kuran_tekrar_listesi', JSON.stringify([...appState.reviewIds]));
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      const total = ROOTS.length;
+      const learned = appState.learnedIds.size;
+      const review = appState.reviewIds.size;
+      const pct = Math.round((learned / total) * 100);
+
+      document.getElementById('statLearned').textContent = `${learned} / ${total}`;
+      document.getElementById('tabLearnedNum').textContent = learned;
+      document.getElementById('learnedBar').style.width = `${pct}%`;
+
+      document.getElementById('statReview').textContent = review;
+      document.getElementById('tabReviewNum').textContent = review;
+      document.getElementById('btnReviewCount').textContent = review;
+    }
+
+    function toggleLearned(id) {
+      if (appState.learnedIds.has(id)) {
+        appState.learnedIds.delete(id);
+      } else {
+        appState.learnedIds.add(id);
+      }
+      saveProgress();
+      render();
+    }
+
+    function toggleReview(id, explicitAdd = false) {
+      if (explicitAdd) {
+        appState.reviewIds.add(id);
+        saveProgress();
+        showToast(`#${id} numaralı kök Tekrar Edeceklerim listesine eklendi.`);
+        render();
+        return;
+      }
+      if (appState.reviewIds.has(id)) {
+        appState.reviewIds.delete(id);
+        showToast(`#${id} numaralı kök tekrar listesinden çıkarıldı.`);
+      } else {
+        appState.reviewIds.add(id);
+        showToast(`#${id} numaralı kök Tekrar Edeceklerim listesine eklendi.`);
+      }
+      saveProgress();
+      render();
+    }
+
+    function clearReviewList() {
+      if (appState.reviewIds.size === 0) return;
+      appState.reviewIds.clear();
+      saveProgress();
+      showToast('Tekrar Edeceklerim listesi temizlendi.');
+      render();
+    }
+
+    function buildAlphabetBar() {
+      const counts = {};
+      ROOTS.forEach(r => {
+        counts[r.firstLetter] = (counts[r.firstLetter] || 0) + 1;
+      });
+
+      const bar = document.getElementById('alphabetBar');
+      bar.innerHTML = ARABIC_ALPHABET.map(ch => {
+        const cnt = counts[ch] || 0;
+        const active = appState.letter === ch;
+        return `
+          <button
+            type="button"
+            ${cnt === 0 ? 'disabled' : `onclick="setLetter('${ch}')"`}
+            class="w-8 h-8 rounded-lg border font-arabic-root text-base flex items-center justify-center transition ${
+              active
+                ? 'bg-[#064E3B] text-white border-[#064E3B] font-bold'
+                : cnt === 0
+                  ? 'bg-stone-50 text-stone-300 border-stone-100 cursor-not-allowed'
+                  : 'bg-[#FAF8F5] text-slate-800 border-stone-200 hover:border-[#064E3B]'
+            }"
+            title="${ch} harfi (${cnt} kök)"
+          >${ch}</button>
+        `;
+      }).join('');
+
+      document.getElementById('clearLetterBtn').classList.toggle('hidden', appState.letter === 'all');
+    }
+
+    function setSection(sec) {
+      appState.section = sec;
+      appState.page = 1;
+      document.querySelectorAll('.sec-tab').forEach(btn => {
+        if (btn.id === 'tab-review') {
+          btn.className = 'sec-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100 transition';
+        } else {
+          btn.className = 'sec-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:border-[#064E3B] transition';
+        }
+      });
+
+      const activeBtn = document.getElementById(`tab-${sec}`);
+      if (activeBtn) {
+        if (sec === 'review') {
+          activeBtn.className = 'sec-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-700 text-white border border-rose-700 transition';
+        } else {
+          activeBtn.className = 'sec-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-[#064E3B] text-white border border-[#064E3B] transition';
+        }
+      }
+
+      document.getElementById('reviewContextBanner').classList.toggle('hidden', sec !== 'review');
+      render();
+    }
+
+    function setLetter(ch) {
+      appState.letter = (appState.letter === ch) ? 'all' : ch;
+      appState.page = 1;
+      buildAlphabetBar();
+      render();
+    }
+
+    function handleSearch() {
+      appState.search = document.getElementById('searchInput').value.trim();
+      appState.page = 1;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', appState.search.length === 0);
+      render();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      appState.search = '';
+      appState.page = 1;
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetAllFilters() {
+      appState.section = 'all';
+      appState.letter = 'all';
+      appState.search = '';
+      appState.page = 1;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setSection('all');
+      buildAlphabetBar();
+    }
+
+    function toggleRecallMode() {
+      appState.recallMode = !appState.recallMode;
+      const btn = document.getElementById('recallToggleBtn');
+      if (appState.recallMode) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-amber-400 bg-amber-100 text-amber-950 transition';
+        btn.innerHTML = '<span>Ezber Modu: Açık</span>';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition';
+        btn.innerHTML = '<span>Ezber Modu: Kapalı</span>';
+      }
+      render();
+    }
+
+    function toggleShowAll() {
+      appState.showAll = !appState.showAll;
+      appState.page = 1;
+      const btn = document.getElementById('viewAllToggleBtn');
+      btn.textContent = appState.showAll ? 'Sayfalı Görünüm (50/Sayfa)' : 'Tümünü Göster (565)';
+      render();
+    }
+
+    function changePage(delta) {
+      appState.page += delta;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFilteredRoots() {
+      const qRaw = appState.search;
+      const qNorm = normalizeArabic(qRaw);
+      const qCompact = qNorm.replace(/\s+/g, '');
+      const idMatch = qRaw.match(/^#?(\d{1,3})$/);
+
+      return ROOTS.filter(item => {
+        if (appState.section === 'review') {
+          if (!appState.reviewIds.has(item.id)) return false;
+        } else if (appState.section === 'learned') {
+          if (!appState.learnedIds.has(item.id)) return false;
+        } else if (appState.section !== 'all') {
+          if (item.sec !== Number(appState.section)) return false;
+        }
+
+        if (appState.letter !== 'all' && item.firstLetter !== appState.letter) {
+          return false;
+        }
+
+        if (qRaw) {
+          if (idMatch && item.id === Number(idMatch[1])) return true;
+
+          const rNorm = normalizeArabic(item.root);
+          const rCompact = rNorm.replace(/\s+/g, '');
+          const wNorm = normalizeArabic(item.word);
+          const vNorm = normalizeArabic(item.verse);
+          const trAll = `${item.tr} ${item.ref} ${item.vtr}`.toLowerCase();
+
+          return (
+            rNorm.includes(qNorm) ||
+            rCompact.includes(qCompact) ||
+            wNorm.includes(qNorm) ||
+            vNorm.includes(qNorm) ||
+            trAll.includes(qRaw.toLowerCase())
+          );
+        }
+
+        return true;
+      });
+    }
+
+    function render(forceAllForPrint = false) {
+      const filtered = getFilteredRoots();
+      const totalFiltered = filtered.length;
+      document.getElementById('statFiltered').textContent = totalFiltered;
+
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      const pagTop = document.getElementById('paginationBar');
+      const pagBot = document.getElementById('paginationBarBottom');
+
+      if (totalFiltered === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        pagTop.classList.add('hidden');
+        pagBot.classList.add('hidden');
+
+        if (appState.section === 'review' && appState.reviewIds.size === 0) {
+          document.getElementById('emptyStateTitle').textContent = 'Tekrar Edeceklerim listeniz şu an boş.';
+          document.getElementById('emptyStateDesc').textContent = 'Kök kartlarının sağ üstündeki "Tekrar Et" düğmesine basarak veya Kök Testinde yanlış bildiğiniz kökleri ekleyerek kendi tekrar çalışma listenizi oluşturabilirsiniz.';
+        } else {
+          document.getElementById('emptyStateTitle').textContent = 'Eşleşen kök kelime bulunamadı.';
+          document.getElementById('emptyStateDesc').textContent = 'Arama terimini değiştirerek veya aktif filtreleri sıfırlayarak tekrar deneyebilirsiniz.';
+        }
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      let slice = filtered;
+      if (!appState.showAll && !forceAllForPrint) {
+        const totalPages = Math.max(1, Math.ceil(totalFiltered / appState.pageSize));
+        if (appState.page > totalPages) appState.page = totalPages;
+        if (appState.page < 1) appState.page = 1;
+
+        const startIdx = (appState.page - 1) * appState.pageSize;
+        const endIdx = Math.min(startIdx + appState.pageSize, totalFiltered);
+        slice = filtered.slice(startIdx, endIdx);
+
+        pagTop.classList.remove('hidden');
+        pagBot.classList.remove('hidden');
+        document.getElementById('pageRangeLabel').textContent = `Gösterilen: ${startIdx + 1} – ${endIdx} / ${totalFiltered} kök`;
+        document.getElementById('pageIndicator').textContent = `Sayfa ${appState.page} / ${totalPages}`;
+        document.getElementById('pageIndicatorBottom').textContent = `Sayfa ${appState.page} / ${totalPages}`;
+
+        document.getElementById('prevPageBtn').disabled = appState.page <= 1;
+        document.getElementById('nextPageBtn').disabled = appState.page >= totalPages;
+        document.getElementById('prevPageBtnBottom').disabled = appState.page <= 1;
+        document.getElementById('nextPageBtnBottom').disabled = appState.page >= totalPages;
+      } else {
+        pagTop.classList.add('hidden');
+        pagBot.classList.add('hidden');
+      }
+
+      const blurCls = appState.recallMode ? 'recall-blur' : '';
+
+      grid.innerHTML = slice.map(item => {
+        const isLearned = appState.learnedIds.has(item.id);
+        const isReview = appState.reviewIds.has(item.id);
+        const secLabel = item.sec === 1 ? '1. Bölüm • Çok Sık' : item.sec === 2 ? '2. Bölüm • Orta Sık' : '3. Bölüm • Az Sık';
+        const secBadge = item.sec === 1
+          ? 'bg-emerald-50 text-[#064E3B] border-emerald-200'
+          : item.sec === 2
+            ? 'bg-amber-50 text-[#B45309] border-amber-200'
+            : 'bg-stone-100 text-slate-700 border-stone-200';
+
+        const cardBorder = isReview
+          ? 'border-rose-400 ring-1 ring-rose-400/25'
+          : isLearned
+            ? 'border-emerald-500/80 ring-1 ring-emerald-500/20'
+            : 'border-stone-200';
+
+        return `
+          <article class="root-card bg-white border ${cardBorder} rounded-2xl p-4 sm:p-5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <!-- Top Row -->
+              <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-[#064E3B] text-white">
+                      #${item.id}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${secBadge}">
+                      ${secLabel}
+                    </span>
+                  </div>
+                  <h2
+                    onclick="this.classList.toggle('revealed')"
+                    class="text-base font-bold text-[#1E293B] leading-snug pt-0.5 ${blurCls}"
+                    title="${appState.recallMode ? 'Görmek için tıklayın' : ''}"
+                  >
+                    ${item.tr}
+                  </h2>
+                </div>
+
+                <!-- Arabic Root & Vocalized Word + Action Buttons -->
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="text-right bg-[#FAF8F5] border border-stone-200 rounded-xl px-3 py-1.5" dir="rtl" lang="ar">
+                    <div class="font-arabic-root text-2xl sm:text-3xl font-bold text-[#064E3B] leading-none">
+                      ${item.word}
+                    </div>
+                    <div class="font-arabic-root text-sm font-bold text-[#B45309] tracking-widest mt-1">
+                      (${item.root})
+                    </div>
+                  </div>
+
+                  <div class="no-print flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onclick="toggleReview(${item.id})"
+                      class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition ${
+                        isReview
+                          ? 'bg-rose-700 text-white border-rose-700'
+                          : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
+                      }"
+                    >
+                      ${isReview ? 'Tekrar Listesinde ✓' : 'Tekrar Et'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="toggleLearned(${item.id})"
+                      class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition ${
+                        isLearned
+                          ? 'bg-[#064E3B] text-white border-[#064E3B]'
+                          : 'bg-white text-slate-600 border-stone-200 hover:border-[#064E3B] hover:text-[#064E3B]'
+                      }"
+                    >
+                      ${isLearned ? 'Öğrenildi ✓' : 'Öğrendim'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quranic Verse Snippet -->
+            <div class="mt-3 bg-[#FAF8F5] border border-stone-200/70 rounded-xl p-3">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="font-bold text-[#064E3B] uppercase tracking-wider">Örnek Ayet</span>
+                <span class="font-bold text-[#B45309] bg-amber-100/70 px-2 py-0.5 rounded">${item.ref}</span>
+              </div>
+              <p dir="rtl" lang="ar" class="font-quran-verse text-xl sm:text-2xl text-right text-slate-950 my-1">
+                ${highlightVerseRoot(item.verse, item.root)}
+              </p>
+              <p
+                onclick="this.classList.toggle('revealed')"
+                class="text-xs text-slate-600 leading-relaxed pt-1.5 border-t border-stone-200/60 ${blurCls}"
+              >
+                "${item.vtr}"
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setPrintHeaderForBook() {
+      const count = getFilteredRoots().length;
+      const todayStr = new Date().toLocaleDateString('tr-TR');
+      document.getElementById('printTitleMain').textContent = "Kur'an Arapçası – Kelime Bilgisi (565 Kök Tam Külliyat)";
+      document.getElementById('printSubtitleMain').textContent = "Ahmet Güneş Sistematiği • Frekans Temelli Kök Sözlüğü";
+      document.getElementById('printMetaInfo').textContent = `Tarih: ${todayStr} • Yazdırılan: ${count} Kök`;
+    }
+
+    function setPrintHeaderForReview() {
+      const count = appState.reviewIds.size;
+      const todayStr = new Date().toLocaleDateString('tr-TR');
+      document.getElementById('printTitleMain').textContent = "KUR’AN ARAPÇASI – TEKRAR ÇALIŞMA KAĞIDI (Seçili Kökler ve Örnek Ayetler)";
+      document.getElementById('printSubtitleMain').textContent = "Ahmet Güneş Sistematiği • Kişisel Tekrar ve Pekiştirme Listesi";
+      document.getElementById('printMetaInfo').textContent = `Tarih: ${todayStr} • Toplam Tekrar Kökü: ${count} Kök`;
+    }
+
+    function printBookPDF() {
+      if (appState.section === 'review') {
+        printReviewSheetPDF();
+        return;
+      }
+      setPrintHeaderForBook();
+      render(true);
+      setTimeout(() => {
+        window.print();
+        if (!appState.showAll) {
+          render(false);
+        }
+      }, 200);
+    }
+
+    function printReviewSheetPDF() {
+      if (appState.reviewIds.size === 0) {
+        showToast('Tekrar Edeceklerim listeniz boş! Önce kök kartlarından "Tekrar Et" butonuna tıklayarak kök ekleyin.');
+        return;
+      }
+      const prevSection = appState.section;
+      const prevLetter = appState.letter;
+      const prevSearch = appState.search;
+
+      appState.section = 'review';
+      appState.letter = 'all';
+      appState.search = '';
+      setPrintHeaderForReview();
+      render(true);
+
+      setTimeout(() => {
+        window.print();
+        appState.section = prevSection;
+        appState.letter = prevLetter;
+        appState.search = prevSearch;
+        setSection(prevSection);
+        buildAlphabetBar();
+      }, 220);
+    }
+
+    window.addEventListener('beforeprint', () => {
+      if (appState.section === 'review') {
+        setPrintHeaderForReview();
+      } else {
+        setPrintHeaderForBook();
+      }
+    });
+
+    // Quiz Engine
+    function openQuizModal(forceReview = false) {
+      const sel = document.getElementById('quizSectionSelect');
+      if (forceReview || appState.section === 'review') {
+        if (appState.reviewIds.size === 0) {
+          showToast('Tekrar Edeceklerim listeniz boş olduğu için test başlatılamadı.');
+          return;
+        }
+        sel.value = 'review';
+      }
+      document.getElementById('quizModal').classList.remove('hidden');
+      nextQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById('quizModal').classList.add('hidden');
+    }
+
+    function nextQuizQuestion() {
+      const sel = document.getElementById('quizSectionSelect');
+      const secVal = sel.value;
+      let pool = ROOTS;
+      if (secVal === 'review') {
+        pool = ROOTS.filter(r => appState.reviewIds.has(r.id));
+        if (pool.length === 0) {
+          showToast('Tekrar listeniz boşaldı, tüm bölümlere geçiliyor.');
+          sel.value = 'all';
+          pool = ROOTS;
+        }
+      } else if (secVal !== 'all') {
+        pool = ROOTS.filter(r => r.sec === Number(secVal));
+      }
+
+      const target = pool[Math.floor(Math.random() * pool.length)];
+
+      const options = [target];
+      while (options.length < 4) {
+        const rand = ROOTS[Math.floor(Math.random() * ROOTS.length)];
+        if (!options.some(o => o.id === rand.id)) {
+          options.push(rand);
+        }
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizScoreText').textContent = `Skor: ${appState.quizScore.correct} / ${appState.quizScore.total}`;
+
+      document.getElementById('quizContainer').innerHTML = `
+        <div class="text-center mb-4">
+          <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            #${target.id} • ${target.sec}. Bölüm Kökünün Anlamı Nedir?
+          </div>
+          <div class="mt-2.5 inline-block px-6 py-3 rounded-2xl bg-[#FAF8F5] border border-stone-200" dir="rtl" lang="ar">
+            <div class="font-arabic-root text-4xl font-bold text-[#064E3B]">${target.word}</div>
+            <div class="font-arabic-root text-lg font-bold text-[#B45309] tracking-widest mt-1">(${target.root})</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${options.map(opt => `
+            <label class="quiz-choice flex items-center gap-3 p-3 rounded-xl border border-stone-200 hover:border-[#064E3B] cursor-pointer transition text-sm font-semibold text-slate-800">
+              <input type="checkbox" onchange="checkQuizAnswer(this, ${opt.id === target.id}, ${target.id})" class="w-4 h-4 accent-[#064E3B] rounded" />
+              <span>${opt.tr}</span>
+            </label>
+          `).join('')}
+        </div>
+
+        <div id="quizResultBox" class="hidden mt-4 p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs">
+          <div id="quizFeedbackBadge" class="mb-2 font-bold"></div>
+          <p dir="rtl" lang="ar" class="font-quran-verse text-lg text-right text-slate-950 mb-1">${highlightVerseRoot(target.verse, target.root)}</p>
+          <p class="text-slate-600">"${target.vtr}" <strong class="text-[#B45309]">(${target.ref})</strong></p>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <button id="quizAddReviewBtn" type="button" onclick="toggleReview(${target.id}, true); this.textContent='Tekrar Listesine Eklendi ✓'; this.disabled=true;" class="hidden px-3.5 py-2 rounded-xl bg-rose-700 text-white font-bold hover:bg-rose-800 disabled:opacity-70">
+              Bu Kökü Tekrar Listesine Ekle
+            </button>
+            <button type="button" onclick="nextQuizQuestion()" class="ml-auto px-4 py-2 rounded-xl bg-[#064E3B] text-white font-bold hover:bg-emerald-900">
+              Sonraki Soru →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuizAnswer(checkbox, isCorrect, targetId) {
+      document.querySelectorAll('.quiz-choice input').forEach(inp => (inp.disabled = true));
+      const label = checkbox.closest('label');
+      const feedback = document.getElementById('quizFeedbackBadge');
+      const addReviewBtn = document.getElementById('quizAddReviewBtn');
+      appState.quizScore.total += 1;
+
+      if (isCorrect) {
+        appState.quizScore.correct += 1;
+        label.classList.add('bg-emerald-50', 'border-emerald-600', 'text-emerald-950');
+        feedback.className = 'mb-2 font-bold text-emerald-800';
+        feedback.textContent = 'Doğru cevap!';
+      } else {
+        label.classList.add('bg-red-50', 'border-red-500', 'text-red-950');
+        feedback.className = 'mb-2 font-bold text-rose-700';
+        feedback.textContent = 'Yanlış cevap! Bu kökü tekrar listenize ekleyebilirsiniz:';
+        addReviewBtn.classList.remove('hidden');
+        if (appState.reviewIds.has(targetId)) {
+          addReviewBtn.textContent = 'Zaten Tekrar Listesinde ✓';
+          addReviewBtn.disabled = true;
+        }
+      }
+
+      document.getElementById('quizScoreText').textContent = `Skor: ${appState.quizScore.correct} / ${appState.quizScore.total}`;
+      document.getElementById('quizResultBox').classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStatsUI();
+      buildAlphabetBar();
+      render();
+    });
+  </script>
+</body>
+</html>
